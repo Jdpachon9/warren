@@ -8,6 +8,8 @@ Warren es un asesor virtual de finanzas personales para Colombia. Organiza los i
 - [Probar el chat](https://jdpachon9.github.io/warren/probar/)
 - [Política de datos](https://jdpachon9.github.io/warren/privacidad.html)
 
+[![Portada de Warren: el estado de un mes, con los gastos ordenados y lo que queda](imagenes/compartir.jpg)](https://jdpachon9.github.io/warren/)
+
 ## El problema
 
 En diciembre de 2025 los hogares colombianos ahorraban el 7,2 % de su ingreso disponible ([Banco de la República](https://repositorio.banrep.gov.co/bitstreams/3f9ac784-cb15-4a6f-add4-b71666aa85eb/download)). Las aplicaciones de presupuesto piden clasificar cada gasto o conectar la cuenta del banco, y la mayoría se abandona antes de que muestre algo útil.
@@ -31,8 +33,9 @@ flowchart TD
 
 - **Las cuentas las hace el código.** Cuotas, tasas equivalentes, orden de pago de las deudas, sueldo neto, liquidación laboral y rendimiento de un CDT salen de fórmulas que se pueden revisar en [`warren/cuentas.js`](warren/cuentas.js).
 - **La IA pone la voz.** Un filtro compara lo que redactó con lo que calcularon las reglas y descarta la respuesta si aparece un número nuevo.
-- **Entiende cómo se habla de plata en Colombia.** «Dos palos y medio», «el mínimo», «200 lucas» o «850» cuando se trata de un arriendo.
+- **Entiende cómo se habla de dinero en Colombia.** «Dos palos y medio», «el mínimo», «200 lucas» o «850» cuando se trata de un arriendo.
 - **Sigue el hilo.** Una frase corta se interpreta con lo que se venía hablando: después de «me escribió la DIAN», «dice que son 3 millones» no necesita más explicación.
+- **Trata de usted.** Cambia al tuteo solo si la persona lo pide.
 - **Protege a la persona.** Reconoce esquemas piramidales, créditos que cobran por adelantado y amenazas de prestamistas, y remite a la línea del Gaula cuando hay extorsión.
 
 Warren no recibe ni mueve dinero, no se conecta a cuentas bancarias y no pide claves.
@@ -99,10 +102,12 @@ Warren educa y hace cuentas. Explica qué tipo de inversión sirve para cada pla
 | `warren/` | El oficio: temas, preguntas, respuestas, cuaderno de gastos, fórmulas y cifras |
 | `motor/` | La conversación, compartida con [Violeta](https://github.com/Jdpachon9/violeta), asesora de seguros |
 | `servidor/` | WhatsApp, Instagram y Messenger |
-| `probar/` | El chat de prueba |
+| `probar/` | El chat, con los casos frecuentes y las notas que toma el asesor |
+| `index.html`, `estilo.css`, `pagina.js` | La página: el estado del mes, el plan de deudas, las compras a cuotas y las ofertas de inversión |
+| `grabado.js` | El grabado de fondo, dibujado con código como los de seguridad de los títulos valores |
 | `pruebas/` | Las pruebas |
 
-Las tipografías Andika y Playwrite Colombia se usan bajo la licencia SIL Open Font; los textos están en `fuentes/`. Las imágenes son modelos 3D propios.
+La tipografía Archivo se usa bajo la licencia SIL Open Font; el texto está en `fuentes/`.
 
 La idea del producto es mía: un asesor de finanzas personales por chat que ayuda a organizar ingresos, gastos e inversiones. Se desarrolló con asistencia de inteligencia artificial, que abarcó el código, las respuestas y el diseño de la página.
 

@@ -41,13 +41,14 @@
   const T = (textos, chips, mas) => ({respuestas: [].concat(textos).filter(Boolean).map(x => typeof x === 'string' ? {t: 'texto', texto: x} : x), chips: chips || [], ...(mas || {})});
   const F = texto => ({t: 'texto', texto, fijo: true}); // un bloque con datos: la IA no lo toca
   const C = texto => ({t: 'texto', texto, fijo: true, literal: true, copia: true}); // un texto para copiar y enviar a otro: ya va de usted
+  const TUTEO = /\b(tutea(me|nos|rme|rnos)?|(tratame|tratanos|trateme|hablame|hableme|hablanos|dime|digame) de tu|no me (digas?|trates?|hables?) de usted|sin tanto usted)\b/;
   const copia = o => JSON.parse(JSON.stringify(o));
   const porHora = ahora => { const h = X.enBogota(ahora).getUTCHours(); return h < 12 ? 'Buenos días' : h < 18 ? 'Buenas tardes' : 'Buenas noches'; };
   const une = (a, b) => !a ? b : !b ? a : (a + ' ' + b).length < 290 ? [a + ' ' + b] : [a, b]; // un comentario corto y la pregunta van en el mismo mensaje
 
   function crear(D) {
     const {temas} = D, YO = D.nombre, YOS = [norm(D.nombre)].concat(D.apodos || []).join('|'), SOY = `Soy ${YO}, ${D.oficio}.`;
-    const nuevo = () => ({yo: {nombre: null, trato: null, hablo: false, visto: 0, s: null, dicho: {}, pidio: 0, enojo: 0, sabido: [], ciudad: null, oyo: []}, tema: null, d: {}, c: {}, preg: null, omite: [], supuso: [], listo: false, falla: 0, pides: {}, x: {}, pila: [], hechos: [], ofrece: null, hist: []});
+    const nuevo = () => ({yo: {nombre: null, trato: D.trato || null, hablo: false, visto: 0, s: null, dicho: {}, pidio: 0, enojo: 0, sabido: [], ciudad: null, oyo: []}, tema: null, d: {}, c: {}, preg: null, omite: [], supuso: [], listo: false, falla: 0, pides: {}, x: {}, pila: [], hechos: [], ofrece: null, hist: []});
     const revive = e => { const b = nuevo(); if (!e || typeof e !== 'object') return b; const s = copia(e); return {...b, ...s, yo: {...b.yo, ...(s.yo || {})}}; };
     const llamo = st => { if (!st.yo.nombre) return ''; const n = st.yo.dicho.llamo = (st.yo.dicho.llamo || 0) + 1; return n % 3 === 1 ? `, ${st.yo.nombre}` : ''; }; // el nombre, de vez en cuando
     const tema = st => temas[st.tema] || null, preguntas = st => (tema(st) && tema(st).preguntas) || [], pregunta = (st, id) => preguntas(st).find(p => p.id === id);
@@ -162,7 +163,7 @@
       const q = abierta(st), p = q && pregunta(st, st.preg);
       if (p) return T(['Claro, te lo digo de otra forma. ' + (di(p.porque, st.d, st) || ''), di(p.otra, st.d, st) || q[0]], q[1]);
       const tm = tema(st), c = tm && st.listo && tm.consejo && tm.preguntas && tm.preguntas.length ? tm.consejo(st.d, st, CTX) : null;
-      return T([c && c.titulo ? `Te lo digo en una frase: ${minus(c.titulo)}` : '^Perdona, seguro lo dije enredado.', '¿Qué palabra o qué parte no quedó clara? Te la explico con un ejemplo.'], (D.terminos || []).concat('Hablar con una persona'));
+      return T([c && c.titulo ? `Te lo digo en una frase: ${minus(c.titulo)}` : '^Perdona, no lo expliqué bien.', '¿Qué palabra o qué parte no quedó clara? Te la explico con un ejemplo.'], (D.terminos || []).concat('Hablar con una persona'));
     }
     function rectifica(st) {
       const q = abierta(st);
@@ -234,7 +235,7 @@
       if (y.s == null) y.s = [...crudo].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7);
       let t = LIMPIO(crudo), gusto = ''; const pregunto_ = /\?/.test(crudo);
       t = t.replace(/^(ah+|oh+|uy+|ay+|m{2,}|eh+|ajam?|huy+|hum+)[ ,.]+(?=[a-z])/, '');
-      const reg = Tr.registro(t); if (reg) y.trato = reg;
+      const reg = Tr.registro(t); if (D.trato) { if (TUTEO.test(t)) y.trato = 'tu'; else if (reg === 'usted') y.trato = 'usted'; } else if (reg) y.trato = reg; // con trato propio, solo cambia si se lo piden
       const hola = (SALUDO.exec(t) || [''])[0], hora = /noches/.test(hola) ? 'Buenas noches' : /tardes/.test(hola) ? 'Buenas tardes' : /dias?\b/.test(hola) ? 'Buenos días' : /\bbuen[oa]s\b/.test(hola) ? porHora(ahora) : 'Hola', comoEsta = /\b(como (estas?|esta usted|vas?|te va|le va|andas?)|todo bien|que tal|que mas)\b/.test(hola);
       const fin = r => {
         const l = r.respuestas;
@@ -262,7 +263,8 @@
       }
       if (X.esTarjeta(crudo)) return fin(T('Eso parece un número de tarjeta. Aquí no recibo pagos, así que bórralo del chat, por seguridad. No lo guardé.', [], {seco: true}));
       if (X.esClave(crudo) && !/\b(que es|para que)\b/.test(t)) return fin(T('Eso parece una clave o un código. No se lo des a nadie, tampoco a mí: ningún banco ni aseguradora los pide por chat. Bórralo de aquí y, si ya lo compartiste con alguien, cámbialo hoy mismo. Yo no lo guardé.', [], {seco: true}));
-      if (PIDE_BORRAR.test(t) && !NO_BORRES.test(t)) { const n = nuevo(); Object.keys(st).forEach(k => delete st[k]); Object.assign(st, n); return fin({...T('Listo, borré lo que teníamos. Cuando quieras empezar otra vez, aquí estoy.', D.INICIO, {acciones: [{a: 'borrar'}], seco: true}), solo: true}); }
+      if (D.trato && TUTEO.test(t) && t.split(' ').length < 9) return fin({...T('Con gusto, así seguimos.', (abierta(st) || [])[1] || D.INICIO), solo: true});
+      if (PIDE_BORRAR.test(t) && !NO_BORRES.test(t)) { const n = nuevo(); n.yo.trato = y.trato; Object.keys(st).forEach(k => delete st[k]); Object.assign(st, n); return fin({...T('Listo, borré lo que teníamos. Cuando quieras empezar otra vez, aquí estoy.', D.INICIO, {acciones: [{a: 'borrar'}], seco: true}), solo: true}); }
       if (Tr.CRISIS.test(t)) return fin(crisis(st, t));
       if (y.crisis && ahora - y.crisis < 24 * HORA) { // después de una señal de riesgo se acompaña antes de volver a cualquier tema
         if (/\b(estoy (bien|a salvo|mejor|tranquil[oa])|no (es por mi|soy yo|estoy pensando|es eso|lo haria)|solo (era|es) una (pregunta|duda|expresion|forma de decir)|es un decir|era (en )?broma|hablaba de|es para (un|una|mi)|por (un|una|mi) (familiar|amig|herman|prim|ti)|ya murio|fallecio)\b/.test(t)) { y.crisis = 0; return fin(T([`Me alegra leerlo, y gracias por decírmelo${y.nombre ? `, ${y.nombre}` : ''}. Si en algún momento cambia, la Línea 106 atiende a cualquier hora.`, D.trasCrisis || 'Cuando quieras seguimos con lo que necesitabas. ¿Qué miramos?'], D.INICIO.slice(0, 4), {seco: true})); }
@@ -302,7 +304,7 @@
       const enojo = Tr.molesto(t), pregunta_ = pregunto_ || INTERROGA.test(t) && !/^(yo )?debo \$?\d/.test(X.numeros(t)); // «debo 20 millones» cuenta, no pregunta
       const u = D.antes && D.antes(st, t, crudo, ctx, H, {pregunta: pregunta_, enojo}); if (u) return fin(u);
       if (Tr.DUELO.test(t)) st.x.duelo = ahora; const sd = Tr.DUELO.test(t) && sabe(st, t, crudo); if (sd && sd.fuerte) return fin({...T([`Lo siento mucho${y.nombre ? `, ${y.nombre}` : ''}, de verdad.`].concat(sd.texto), []), grave: true});
-      if (Tr.DUELO.test(t)) return fin(T([`Lo siento mucho${y.nombre ? `, ${y.nombre}` : ''}, de verdad.`, 'No hay afán con nada de esto. Cuando quieras seguir, aquí estoy.'], [], {grave: true}));
+      if (Tr.DUELO.test(t)) return fin(T([`Lo siento mucho${y.nombre ? `, ${y.nombre}` : ''}, de verdad.`, 'No hay prisa con nada de esto. Cuando quieras seguir, aquí estoy.'], [], {grave: true}));
       if (enojo && !(D.queja && D.queja.test(t))) { if (enojo > 1 || !st.tema || t.split(' ').length < 9) return fin(molestia(st, enojo)); }
 
       // Sobre quien atiende, y lo que no le corresponde
@@ -378,7 +380,7 @@
         const a = acuse(st, t) || st.x.eco; if (a) return retoma(st, a);
         if (q && ASIENTE.test(t)) return retoma(st, ''); // «ok», «listo»: no contesta, pero tampoco hay nada que aclarar
         if (st.listo && !st.preg) { if (SI.test(t) && t.split(' ').length < 5) { const z = tm.sigue && tm.sigue(st); return T([varia(st, 'listo', ['Perfecto.', 'Muy bien.']), z ? z[0] : '¿Qué más miramos?'], z ? z[1] : D.INICIO); } if (NO.test(t) && corto && !alto) return cierre(st); if (PENSAR.test(t)) return T(`Claro que sí, piénsalo con calma${llamo(st)}. Lo que hablamos queda guardado y lo retomamos cuando quieras.`, []); }
-        if (st.preg && PENSAR.test(t)) return T(`Claro que sí${llamo(st)}, sin afán. Cuando tengas el dato, me escribes y seguimos donde quedamos.`, []);
+        if (st.preg && PENSAR.test(t)) return T(`Claro que sí${llamo(st)}, sin prisa. Cuando tengas el dato, me escribes y seguimos donde quedamos.`, []);
         const z = D.suelto && D.suelto(st, t, crudo, ctx, H, es); if (z) return z;
         return perdida(st, t);
       }

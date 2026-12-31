@@ -2,109 +2,120 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<title>Warren, asesor de finanzas personales</title>
+<title>Warren, asesor virtual de finanzas personales</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Warren organiza tu mes, anota lo que gastas, arma el plan para salir de deudas y te dice cuándo una oferta es sospechosa. Con tus números y sin planillas.">
-<meta name="theme-color" content="#eef2f9">
-<meta property="og:type" content="website"><meta property="og:locale" content="es_CO"><meta property="og:title" content="Warren, asesor de finanzas personales"><meta property="og:description" content="Que el sueldo alcance, y que sobre.">
+<meta name="description" content="Warren organiza sus ingresos y gastos, ordena sus deudas y le explica las opciones para ahorrar e invertir, con cifras oficiales de Colombia.">
+<meta name="theme-color" content="#0f2138">
+<link rel="canonical" href="https://jdpachon9.github.io/warren/">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CO"><meta property="og:title" content="Warren, asesor virtual de finanzas personales"><meta property="og:description" content="Cuentas claras con su dinero."><meta property="og:url" content="https://jdpachon9.github.io/warren/">
 <meta property="og:image" content="https://jdpachon9.github.io/warren/imagenes/compartir.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="imagenes/icono.svg" type="image/svg+xml">
-<link rel="preload" href="fuentes/playwrite-co.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fuentes/andika-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<svg width="0" height="0" class="aparte" aria-hidden="true" focusable="false">
-  <symbol id="marca" viewBox="0 0 48 48"><path d="M10 3h28a7 7 0 0 1 7 7v22a7 7 0 0 1-7 7H23l-10 7v-7h-3a7 7 0 0 1-7-7V10a7 7 0 0 1 7-7z" fill="#1c2b6b"/><path d="M7.5 10h6.6l4.6 22.5h-6.6z" fill="#f8cb1c"/><path d="M40.5 10h-6.6l-4.6 22.5h6.6z" fill="#f8cb1c"/><path d="M20.7 14.5h6.6l6.2 18h-6.6L24 23.4l-2.9 9.1h-6.6z" fill="#f47b16"/><path d="M9 17.5h6.6M10.6 25h6.6M39 17.5h-6.6M37.4 25h-6.6" stroke="#1c2b6b" stroke-opacity=".3"/></symbol>
-</svg>
 <a class="salta" href="#contenido">Ir al contenido</a>
 
-<section class="portada" id="inicio" aria-label="Presentación">
+<div class="portada">
+  <canvas class="portada__grabado" data-grabado="warren" data-dura="2600" aria-hidden="true"></canvas>
   <header class="barra">
-    <a class="logo" href="#inicio" aria-label="Warren, inicio"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#marca"/></svg><span>Warren</span></a>
-    <nav aria-label="Secciones"><a href="#mes">Tu mes</a><a href="#cuotas">A cuotas</a><a href="#cuaderno">El cuaderno</a><a href="#promesa">¿Será verdad?</a></nav>
-    <a class="boton" data-accion data-wa="Escribirle" href="#escribir">Probar el chat</a>
+    <a class="logo" href="./" aria-label="Warren, inicio">Warren</a>
+    <button type="button" class="barra__menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav id="menu" aria-label="Principal"><a href="#deudas">Deudas</a><a href="#cuotas">Compras a cuotas</a><a href="#ofertas">Ofertas de inversión</a><a href="#respaldo">Respaldo</a></nav>
+    <a class="boton boton--claro" data-chat href="probar/">Consultar</a>
   </header>
-  <div class="dice" id="contenido">
-    <h1>Que el sueldo alcance, y que sobre</h1>
-    <p>Warren es un asesor de finanzas personales por chat. Organiza tu mes, anota tus gastos, arma el plan para salir de deudas y te explica dónde poner tus ahorros.</p>
-    <div class="casos" role="group" aria-label="Escoge un caso y mira cómo asesora Warren"></div>
+  <div class="portada__cuerpo" id="contenido">
+    <div class="portada__texto">
+      <h1>Cuentas claras con su dinero</h1>
+      <p class="entrada">Warren es un asesor virtual de finanzas personales. Organiza sus ingresos y gastos, ordena sus deudas y le explica las opciones que tiene para ahorrar e invertir.</p>
+      <p class="acciones"><a class="boton boton--claro" data-chat href="probar/">Consultar a Warren</a><a class="boton boton--linea" data-whatsapp="Hola, Warren. Quisiera organizar mis finanzas." hidden href="#">Escribir por WhatsApp</a></p>
+      <p class="nota">Sin costo y sin registro. No se conecta a su banco ni pide claves.</p>
+    </div>
+    <article class="estado documento" aria-label="Estado del mes">
+      <form class="estado__frase">
+        <label for="frase">Escriba lo que gana y lo que gasta, en una sola frase</label>
+        <div><textarea id="frase" rows="2" maxlength="400" enterkeyhint="done">Gano 2.800.000, arriendo 850, mercado 550, buses 180, tarjeta 300, servicios 210, salidas 480</textarea><button type="submit">Ordenar</button></div>
+      </form>
+      <div class="estado__hoja" aria-live="polite"></div>
+    </article>
   </div>
-  <div class="escena"><div class="lienzo"><img class="base" alt="" width="2400" height="1350" decoding="async"><img class="todos" src="imagenes/escena-todo-1400.webp" srcset="imagenes/escena-todo-1400.webp 1400w, imagenes/escena-todo-2400.webp 2400w" sizes="(max-width:999px) 940px, 100vw" width="2400" height="1350" alt="Regletas de colores sobre papel cuadriculado: forman una casa, una torre que se inclina, una escalera, una balanza y una pirámide al revés" fetchpriority="high"></div></div>
-  <div class="telefono" id="telefono">
-    <div class="tapa"><svg class="cara" viewBox="0 0 48 48" aria-hidden="true"><use href="#marca"/></svg><p><b>Warren</b><span>Asesor virtual</span></p><button type="button" class="saltar">Ver completa</button></div>
-    <div class="hilo" tabindex="0" role="log" aria-label="Conversación"><noscript><p class="el">Para ver las conversaciones de muestra, activa JavaScript.</p></noscript></div>
-    <div class="sugiere" role="group" aria-label="Respuestas rápidas" hidden></div>
-    <form class="caja"><div><input type="text" aria-label="Escríbele a Warren" placeholder="Escríbele aquí" autocomplete="off" maxlength="600" enterkeyhint="send"><span class="escribe" aria-hidden="true"></span></div><button aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m-6 5.5 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
-  </div>
-</section>
+</div>
 
 <main>
-<section class="mes papel" id="mes">
+<section class="deudas fondo" id="deudas">
   <div class="ancho">
-    <div class="abre"><h2>Tu mes, en regletas</h2><p>Cada cuadro vale <span class="vale-a">100</span><span class="vale-b">200</span> mil pesos. Mueve la línea roja hasta lo que entra, estira o encoge las regletas y mira si todo cabe.</p></div>
-    <div class="tren"><div class="entra"></div><input type="range" id="entra" min="1200000" max="3600000" step="100000" value="2800000" aria-label="Entra al mes"><div class="sale"></div><i class="hueco"></i><i class="margen"></i><p class="tiene" aria-hidden="true"></p><p class="sobra" aria-hidden="true"></p></div>
-    <div class="abajo"><div class="gastos" role="group" aria-label="Lo que sale al mes"></div>
-    <div class="dicho"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#marca"/></svg><p aria-live="polite"></p></div></div>
+    <div class="abre"><h2>La deuda más cara se paga primero</h2><p>Cada deuda conserva su cuota. Todo lo adicional va a la que cobra la tasa más alta y, cuando esa termina, su cuota pasa a la siguiente.</p></div>
+    <div class="plan">
+      <form class="saldos" onsubmit="return false">
+        <table><thead><tr><th scope="col">Deuda</th><th scope="col">Saldo</th><th scope="col">Tasa anual</th><th scope="col">Cuota</th></tr></thead><tbody></tbody></table>
+        <label class="rango" for="adicional"><span>Adicional al mes</span><output id="cuanto" for="adicional"></output></label>
+        <input type="range" id="adicional" min="0" max="500000" step="10000" value="150000">
+      </form>
+      <div class="grafica"><div class="grafica__lienzo"></div></div>
+      <div class="cifras" aria-live="polite"></div>
+    </div>
   </div>
 </section>
 
 <section class="cuotas" id="cuotas">
   <div class="ancho">
-    <div class="abre"><h2>Lo que vale y lo que pagas</h2><p>La tienda te muestra la cuota. Esta es la cuenta completa, con la tasa máxima legal de <span id="mesusura"></span>, que es la que suelen cobrar las tarjetas.</p><div class="cual" role="group" aria-label="Qué quieres comprar"></div></div>
-    <div class="barra2" aria-hidden="true"><i class="precio"></i><i class="mas"></i><p><b id="vale"></b>lo que vale</p><p><b id="demas"></b>lo que pagas de más</p></div>
-    <div class="mandos"><label for="n"><output id="ncuotas" for="n"></output><span id="cuotames"></span></label><input type="range" id="n" min="1" max="48" step="1" value="36"></div>
-    <p class="fallo" aria-live="polite"></p>
+    <div class="abre"><h2>La cuota no es el precio</h2><p>Esta es la cuenta completa de una compra con tarjeta, a la tasa máxima legal de <span data-mes-usura></span>.</p></div>
+    <label class="precio" for="precio"><span>Valor de la compra</span><i>$</i><input id="precio" inputmode="numeric" autocomplete="off" value="2.600.000"></label>
+    <div class="tabla"><table class="plazos"><thead><tr><th scope="col">Plazo</th><th scope="col">Cuota mensual</th><th scope="col">Intereses</th><th scope="col">Total que paga</th><th scope="col" class="solo-ancho"><span class="aparte">Proporción</span></th></tr></thead><tbody></tbody></table></div>
+    <p class="conclusion" aria-live="polite"></p>
   </div>
 </section>
 
-<section class="cuaderno" id="cuaderno">
+<section class="ofertas fondo" id="ofertas">
   <div class="ancho">
-    <div class="abre"><h2>Le cuentas el gasto y él lleva el cuaderno</h2><p>Sin planillas ni aplicaciones que conectar al banco. Escribe un gasto como te salga y mira cómo lo anota.</p></div>
-    <div class="dos">
-      <div class="escritorio">
-        <form class="anota"><input type="text" id="gasto" aria-label="Escribe un gasto" placeholder="18 mil en almuerzo" autocomplete="off" maxlength="160" enterkeyhint="send"><button class="boton">Anotar</button></form>
-        <div class="ejemplos" role="group" aria-label="Ejemplos"></div>
-        <div class="dicho"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#marca"/></svg><div aria-live="polite" class="respuesta"></div></div>
+    <div class="abre"><h2>Una ganancia garantizada del <output id="ofrece" for="oferta"></output> mensual no es una inversión</h2><p>Convierta la oferta a tasa anual y compárela con lo que paga el mercado. Mueva el control hasta la ganancia que le prometen.</p></div>
+    <div class="ofertas__dos">
+      <div class="contraste">
+        <label class="rango" for="oferta"><span>Ganancia mensual que le ofrecen</span><output id="ofrecen" for="oferta"></output></label>
+        <input type="range" id="oferta" min="0.5" max="20" step="0.5" value="10">
+        <dl class="tasas"></dl>
+        <p class="conclusion" aria-live="polite"></p>
       </div>
-      <div class="libro"><table><caption class="aparte">Cuaderno de gastos</caption><thead><tr><th>Fecha</th><th>Detalle</th><th>Entra</th><th>Sale</th><th>Queda</th></tr></thead><tbody></tbody></table></div>
+      <div class="comprueba"><h3>Tres comprobaciones antes de entregar dinero</h3>
+        <ol><li><b>La entidad está vigilada.</b> Su nombre exacto aparece en la lista de la Superintendencia Financiera. El registro en la Cámara de Comercio no basta.</li><li><b>El contrato lo explica.</b> Dice en qué se invierte el dinero, cuáles son los riesgos y cómo se retira.</li><li><b>La ganancia es razonable.</b> Se parece a la del mercado y no depende de llevar a otras personas.</li></ol></div>
     </div>
   </div>
 </section>
 
-<section class="promesa" id="promesa">
+<section class="respaldo" id="respaldo">
   <div class="ancho">
-    <div class="abre"><h2>¿Te prometen mucho? Haz la cuenta</h2><p>Mueve la ganancia mensual que te ofrecen y mira en qué se convertiría un millón de pesos en un año. Cada cuadro vale 250 mil.</p></div>
-    <div class="escalera" aria-hidden="true"><div class="columnas"></div><i class="cdt"></i><p class="cdtdice"></p><p class="findice"></p></div>
-    <div class="mandos"><label for="pct"><output id="ofrece" for="pct"></output><span>cada mes</span></label><input type="range" id="pct" min="0.5" max="20" step="0.5" value="10"></div>
-    <p class="fallo" aria-live="polite"></p>
+    <div class="abre"><h2>Cuentas con fórmula, cifras con fuente</h2><p>Los cálculos salen de fórmulas que se pueden revisar, y cada dato que cambia con el tiempo lleva su fecha.</p></div>
+    <div class="respaldo__dos">
+      <table class="oficiales"><caption>Cifras vigentes</caption><tbody></tbody></table>
+      <div class="limites">
+        <h3>Lo que Warren no hace</h3>
+        <ul><li>No recibe ni mueve su dinero.</li><li>No se conecta a sus cuentas bancarias.</li><li>No pide claves, códigos ni números de tarjeta.</li><li>No recomienda una entidad ni un producto en particular: esa asesoría corresponde a un profesional autorizado.</li></ul>
+      </div>
+      <div class="autor"><img src="imagenes/juan-david-pachon.webp" width="176" height="176" alt="Juan David Pachón Moya" loading="lazy"><p><b>Juan David Pachón Moya</b>Ingeniero industrial. Diseñó a Warren y sus reglas de respuesta. <a href="https://juandavidpachonmoya.com/">Conocer su trabajo</a></p></div>
+    </div>
   </div>
 </section>
 
-<section class="frases papel" id="frases">
+<section class="dudas fondo" id="preguntas">
   <div class="ancho">
-    <div class="abre"><h2>Se le escribe así</h2><p>Con tus palabras, sin comandos ni formularios. Toca una y mira qué contesta.</p></div>
-    <ul class="lineas"></ul>
-    <div class="dudas">
-      <h2>Antes de escribirle</h2>
-      <div>
-        <details><summary>¿Warren maneja mi plata?</summary><p>No. No recibe ni mueve dinero, no se conecta a tus cuentas y nunca pide claves, códigos ni números de tarjeta. Solo trabaja con lo que le cuentas.</p></details>
-        <details><summary>¿Me dice en qué invertir?</summary><p>Te explica qué tipo de inversión sirve para cada plazo, cuánto rinde de verdad después de impuestos e inflación y qué revisar antes de firmar. No recomienda un producto ni una entidad en particular: esa es tarea de un asesor autorizado.</p></details>
-        <details><summary>¿De dónde salen las cifras?</summary><p>De fuentes oficiales: los decretos del salario mínimo, la DIAN, la Superintendencia Financiera, el DANE y el Banco de la República. Cada cifra que cambia con el tiempo sale con su fecha.</p></details>
-        <details><summary>¿Y si no me alcanza ni para empezar?</summary><p>También sirve para eso. Te ayuda a decidir qué se paga primero, qué puede esperar y cómo pedirle un alivio al banco, con la carta escrita.</p></details>
-        <details><summary>¿Qué hace con lo que le escribo?</summary><p>Lo usa para sumar tu mes y seguir la conversación. Si escribes «borrar mis datos», lo elimina en el momento. Los detalles están en la <a href="privacidad.html">política de datos</a>.</p></details>
-        <details><summary>¿Es una persona?</summary><p>No. Es un asesor virtual que hace cuentas y conoce las reglas de Colombia.<span data-equipo hidden> Si prefieres hablar con alguien, se lo pides.</span></p></details>
-      </div>
+    <h2>Preguntas frecuentes</h2>
+    <div>
+      <details><summary>¿Warren es una persona?</summary><p>No. Es un asesor virtual que hace las cuentas con fórmulas y conoce las normas de Colombia.<span data-canal hidden> Si prefiere hablar con alguien, puede pedirlo en la conversación.</span></p></details>
+      <details><summary>¿Puede llevar el registro de mis gastos?</summary><p>Sí. Escriba, por ejemplo, «gasté 45 mil en mercado» y queda anotado. Después puede preguntar «¿cuánto llevo?» y recibe el total por categoría y lo que le queda del mes.</p></details>
+      <details><summary>¿Me dice en qué invertir?</summary><p>Explica qué tipo de inversión sirve para cada plazo, cuánto rinde después de impuestos e inflación y qué revisar antes de firmar. La decisión y la elección de la entidad son suyas.</p></details>
+      <details><summary>¿Y si no me alcanza para las cuotas?</summary><p>También ayuda en ese caso: indica qué se paga primero y qué puede esperar, y redacta la carta para solicitar un alivio a la entidad.</p></details>
+      <details><summary>¿Qué ocurre con lo que escribo?</summary><p>En esta página, nada sale de su navegador. Si escribe «borrar mis datos», la conversación se elimina en el momento. El detalle está en la <a href="privacidad.html">política de datos</a>.</p></details>
     </div>
   </div>
 </section>
 </main>
 
-<div class="cierre" id="escribir">
-  <div class="todo"><img src="imagenes/escena-todo-1400.webp" srcset="imagenes/escena-todo-1400.webp 1400w, imagenes/escena-todo-2400.webp 2400w" sizes="(max-width:999px) 900px, 100vw" width="2400" height="1350" alt="" loading="lazy"></div>
-  <div class="ancho"><h2>¿Cuánto te queda este mes?</h2><p>Si no lo sabes, es un buen lugar para empezar.</p><p class="van"><a class="boton grande" data-accion data-wa="Escribirle por WhatsApp" href="probar/">Probar el chat</a><a class="otro" data-probar href="probar/">Probarlo aquí en la página</a></p><p class="otros" data-otros hidden></p><p class="pronto" data-pronto>Muy pronto atenderá por WhatsApp, Instagram y Messenger.</p></div>
+<div class="cierre">
+  <canvas class="cierre__grabado" data-grabado="warren" aria-hidden="true"></canvas>
+  <div class="ancho"><h2>Empiece por saber cuánto le queda este mes</h2><p><a class="boton boton--claro" data-chat href="probar/">Consultar a Warren</a><a class="boton boton--linea" data-whatsapp="Hola, Warren. Quisiera organizar mis finanzas." hidden href="#">Escribir por WhatsApp</a></p><p class="nota" data-otros hidden></p><p class="nota" data-sincanal>Próximamente también por WhatsApp, Instagram y Messenger.</p></div>
 </div>
-<footer class="pie"><div class="ancho"><p>Warren orienta y hace cuentas. No es un banco ni un asesor de inversiones certificado, y no recibe dinero.</p><a href="privacidad.html">Política de datos</a></div></footer>
+<footer class="pie"><div class="ancho"><p>Warren orienta y hace cuentas. No es un banco ni un asesor de inversiones certificado, y no recibe dinero.</p><p><a href="privacidad.html">Política de datos</a><a href="https://jdpachon9.github.io/violeta/">Violeta, asesora de seguros</a></p></div></footer>
 <script src="contacto.js"></script><script src="motor/texto.js"></script><script src="motor/fechas.js"></script><script src="warren/cifras.js"></script><script src="warren/cuentas.js"></script>
-<script src="datos/muestras.js"></script><script src="telefono.js"></script><script src="chat.js"></script><script src="pagina.js"></script>
+<script src="datos/mes.js"></script><script src="base.js"></script><script src="grabado.js"></script><script src="chat.js"></script><script src="pagina.js"></script>
 </body>
 </html>

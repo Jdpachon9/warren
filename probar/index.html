@@ -2,31 +2,32 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<title>Probar a Warren</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#eef2f9">
+<title>Consulta con Warren</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Consulte a Warren sobre su presupuesto, sus deudas, sus ahorros o una oferta de inversión. Sin costo y sin registro.">
+<meta name="theme-color" content="#0f2138">
 <link rel="icon" href="../imagenes/icono.svg" type="image/svg+xml">
-<link rel="preload" href="../fuentes/playwrite-co.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="probar.css">
 </head>
-<body class="prueba">
-<svg width="0" height="0" class="aparte" aria-hidden="true" focusable="false"><symbol id="marca" viewBox="0 0 48 48"><path d="M10 3h28a7 7 0 0 1 7 7v22a7 7 0 0 1-7 7H23l-10 7v-7h-3a7 7 0 0 1-7-7V10a7 7 0 0 1 7-7z" fill="#1c2b6b"/><path d="M7.5 10h6.6l4.6 22.5h-6.6z" fill="#f8cb1c"/><path d="M40.5 10h-6.6l-4.6 22.5h6.6z" fill="#f8cb1c"/><path d="M20.7 14.5h6.6l6.2 18h-6.6L24 23.4l-2.9 9.1h-6.6z" fill="#f47b16"/><path d="M9 17.5h6.6M10.6 25h6.6M39 17.5h-6.6M37.4 25h-6.6" stroke="#1c2b6b" stroke-opacity=".3"/></symbol></svg>
-<main>
-  <section class="guia">
-    <h1>Prueba cómo asesora Warren</h1>
-    <p>Es el mismo que atenderá por WhatsApp, Instagram y Messenger. Cuéntale tus cuentas como te salgan: él las ordena.</p>
-    <div class="lado"></div>
-  </section>
-  <section class="telefono" aria-label="Chat con Warren">
-    <div class="tapa"><svg class="cara" viewBox="0 0 48 48" aria-hidden="true"><use href="#marca"/></svg><p><b>Warren</b><span>Asesor virtual</span></p><button type="button" class="saltar ver" aria-expanded="false">Casos</button><button type="button" class="saltar nuevo">Empezar de nuevo</button></div>
-    <div class="hilo" role="log" aria-live="polite" tabindex="0"></div>
-    <div class="panel" hidden></div>
-    <div class="sugiere" role="group" aria-label="Respuestas rápidas" hidden></div>
-    <form class="caja"><div><input type="text" aria-label="Tu mensaje" placeholder="Escribe un mensaje" autocomplete="off" maxlength="700" enterkeyhint="send"></div><button aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m-6 5.5 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
-  </section>
+<body class="mesa">
+<aside class="lado">
+  <a class="logo" href="../">Warren</a>
+  <h1>¿Qué quiere ordenar primero?</h1>
+  <p>Escriba sus cifras con sus palabras. Warren hace las cuentas y le pregunta solo lo que falte.</p>
+  <div class="casos"><h2>Casos frecuentes</h2></div>
+  <p class="nota">La conversación ocurre en su navegador. No escriba claves ni números de tarjeta.</p>
+</aside>
+<main class="charla" aria-label="Conversación con Warren">
+  <header class="quien"><a class="sello" href="../" aria-label="Warren, volver a la página"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#17406d"/><circle cx="24" cy="24" r="20.6" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width=".9"/><path d="M16.63 32.25 12.07 15.75H15.99L18.52 25.6Q18.59 25.84 18.67 26.26Q18.75 26.69 18.84 27.14Q18.92 27.6 18.98 27.96H19.1Q19.15 27.69 19.2 27.36Q19.25 27.03 19.31 26.69Q19.37 26.36 19.43 26.07Q19.48 25.78 19.52 25.6L21.88 15.75H26.4L28.78 25.6Q28.85 25.84 28.93 26.27Q29.01 26.69 29.1 27.15Q29.18 27.6 29.23 27.96H29.35Q29.41 27.7 29.47 27.38Q29.54 27.06 29.6 26.73Q29.67 26.41 29.74 26.11Q29.81 25.82 29.86 25.6L32.37 15.75H35.93L31.35 32.25H27.1L24.52 22.04Q24.45 21.7 24.36 21.26Q24.27 20.82 24.2 20.39Q24.12 19.95 24.07 19.62H23.97Q23.93 19.97 23.86 20.42Q23.78 20.88 23.7 21.31Q23.62 21.74 23.54 22.04L21 32.25Z" fill="#fff"/></svg></a><p><b>Warren</b><span>Asesor virtual de finanzas personales</span></p><button type="button" class="ver" aria-expanded="false" aria-controls="panel">Casos<span> y notas</span></button><button type="button" class="nueva">Nueva consulta</button></header>
+  <div class="hilo" role="log" aria-live="polite" tabindex="0"></div>
+  <div class="panel" id="panel" hidden><div class="casos"><h2>Casos frecuentes</h2></div><div class="notas"><h2>Notas del caso</h2><p class="vacio">Aquí queda lo que Warren entiende de su caso. Si alguna cifra no corresponde, corríjala en la conversación.</p><ul></ul></div><button type="button" class="nueva">Nueva consulta</button></div>
+  <div class="pie-charla"><div class="sugiere" role="group" aria-label="Respuestas sugeridas" hidden></div>
+  <form class="caja"><input type="text" aria-label="Su mensaje" placeholder="Escriba su mensaje" autocomplete="off" maxlength="700" enterkeyhint="send"><button>Enviar</button></form></div>
 </main>
+<aside class="margen"><div class="notas"><h2>Notas del caso</h2><p class="vacio">Aquí queda lo que Warren entiende de su caso. Si alguna cifra no corresponde, corríjala en la conversación.</p><ul></ul></div></aside>
 <script src="../motor/texto.js"></script><script src="../motor/fechas.js"></script><script src="../motor/trato.js"></script><script src="../motor/usted.js"></script><script src="../motor/charla.js"></script><script src="../warren/cifras.js"></script><script src="../warren/cuentas.js"></script><script src="../warren/saber.js"></script><script src="../warren/temas.js"></script><script src="../warren/temas2.js"></script><script src="../warren/libro.js"></script><script src="../warren/warren.js"></script><script src="../motor/voz.js"></script>
-<script>window.PRUEBA = {"asistente": "Warren", "oficio": "Asesor virtual", "otro": {"nombre": "Violeta", "url": "https://jdpachon9.github.io/violeta/probar/"}, "casos": ["Gano 2,8 millones y no sé en qué se me va", "Debo en tres tarjetas y no sé por dónde empezar", "Tengo 8 millones ahorrados, ¿dónde los pongo?", "Me ofrecen 10 % mensual, ¿será verdad?", "No alcanzo a pagar la tarjeta este mes", "Queremos comprar un apartamento de 230 millones"]};</script>
-<script src="../contacto.js"></script><script src="../telefono.js"></script><script src="../chat.js"></script><script src="../probar.js"></script>
+<script>window.PRUEBA = {"asistente": "Warren", "oficio": "Asesor virtual de finanzas personales", "corto": "Asesor virtual de finanzas", "otro": {"nombre": "Violeta", "url": "https://jdpachon9.github.io/violeta/probar/"}, "casos": ["Gano 2.800.000 y no sé en qué se me va", "Debo en dos tarjetas y no sé por dónde empezar", "¿Cuánto me llega de un sueldo de 3 millones?", "Tengo 8 millones ahorrados, ¿dónde los pongo?", "Me ofrecen 10 % mensual por invertir, ¿es confiable?", "Me despidieron, ¿cuánto me deben pagar?"]};</script>
+<script src="../contacto.js"></script><script src="../base.js"></script><script src="../chat.js"></script><script src="../probar.js"></script>
 </body>
 </html>

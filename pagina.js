@@ -1,86 +1,86 @@
-/* La página de Warren: el teléfono con conversaciones reales, el mes en regletas, la cuenta de las cuotas, el cuaderno y la promesa */
+/* La página de Warren: el estado del mes, el orden de las deudas, el costo de comprar a cuotas y lo que vale una promesa */
 (() => {
   'use strict';
-  const {$, $$, crea, junto, parrafos} = window.Pagina, F = window.Fechas, X = window.Texto, Q = window.Cuentas, AHORA = Date.now(), cifra = window.CifrasFinanzas.de(AHORA), {pesos, dicho, redondo, pct} = X, p0 = x => pct(x, 0);
-  window.Pagina.contacto();
+  const {$, $$, crea, traza, junto, alAncho, contacto, menu} = window.Pagina, X = window.Texto, Q = window.Cuentas, {pesos, dicho, redondo, pct} = X, AHORA = Date.now(), cifra = window.CifrasFinanzas.de(AHORA);
+  const p0 = x => pct(x, 0), p1 = x => pct(x, 1), limpio = v => pesos(v).replace(/^-?\$\s?/, ''), mil = v => (v < 0 ? '−' : '') + limpio(Math.abs(v)), num = i => +i.value.replace(/[^\d]/g, '') || 0, mayus = t => t[0].toUpperCase() + t.slice(1);
+  const enPesos = i => { const v = i.value.replace(/[^\d]/g, '').slice(0, 9); i.value = v ? limpio(+v) : ''; };
+  contacto(); menu();
 
-  /* ---------- La portada ---------- */
-  const TEMA = {mes: 'mes', sueldo: 'mes', pareja: 'mes', renta: 'mes', extra: 'mes', deudas: 'deudas', credito: 'deudas', apretado: 'deudas', vivienda: 'casa', invertir: 'invertir', meta: 'meta', fondo: 'meta', oferta: 'estafa'};
-  const telefono = window.Pagina.montar({
-    casos: [['mes', 'Mi mes', [3.5, 82.9, 25.6, 6.5]], ['deudas', 'Las deudas', [27.3, 45.1, 15.8, 30.8]], ['casa', 'Una casa', [6.1, 49.8, 19.3, 27.4]], ['invertir', 'Invertir', [42.4, 49.8, 13.6, 24]], ['meta', 'Una meta', [41.1, 37.3, 12.9, 41.5]], ['estafa', '¿Será estafa?', [57, 59.1, 11.4, 20]]],
-    recortes: {mes: [0.292, 79.407, 34.292, 14.963], casa: [2.917, 46.296, 28, 35.926], deudas: [24.083, 41.63, 24.5, 39.259], invertir: [39.208, 46.296, 22.292, 32.519], meta: [37.917, 33.778, 21.583, 50], estafa: [53.792, 55.63, 20.125, 28.444]},
-    charlas: window.MUESTRAS, primero: 'mes', asistente: 'warren', objeto: st => TEMA[st.tema], sizes: w => `(max-width:999px) ${Math.round(9.4 * w)}px, ${Math.round(w)}vw`
-  });
-
-  /* ---------- El mes: cada cuadro, 100 mil. Los umbrales son los mismos que usa Warren ---------- */
-  const COLOR = ['', '#f3f1ec', '#d9302c', '#86c440', '#c062b4', '#f8cb1c', '#0f7a4b', '#26262b', '#8d5531', '#2360c4', '#f47b16'];
-  const MES = [['vivienda', 'Vivienda', 85e4, 16e5, 5e4, COLOR[6]], ['mercado', 'Mercado', 55e4, 16e5, 5e4, COLOR[5]], ['servicios', 'Servicios', 2e5, 8e5, 5e4, COLOR[9]], ['transporte', 'Transporte', 2e5, 1e6, 5e4, COLOR[4]], ['deudas', 'Deudas', 3e5, 16e5, 5e4, COLOR[7]], ['gustos', 'Gustos y salidas', 5e5, 14e5, 5e4, COLOR[2]]];
-  const entra = $('#entra'), mes = {entra: +entra.value, ...Object.fromEntries(MES.map(x => [x[0], x[2]]))}, tren = $('.tren'), U = 1e5; entra.oninput = () => { mes.entra = +entra.value; mide(); };
-  const filas = MES.map(([k, n, v, max, paso, c]) => { const i = crea('input', {type: 'range', min: 0, max, step: paso, 'aria-label': n}), r = crea('i', {class: 'regla', style: `--c:${c}`}), o = crea('output'), p = crea('div', {class: 'pista'}, i, r, o); i.value = v; i.oninput = () => { mes[k] = +i.value; mide(); }; return {k, i, p, o, fila: crea('div', {class: 'fila'}, crea('span', {}, n), p)}; });
-  $('.gastos').append(...filas.map(f => f.fila));
-  function mide() {
-    const I = mes.entra, S = MES.reduce((a, x) => a + mes[x[0]], 0), queda = I - S, deu = mes.deudas / I, viv = (mes.vivienda + mes.servicios) / I, gus = mes.gustos / I;
-    for (const f of filas) { const v = mes[f.k]; f.p.style.cssText = `--v:${v / U};--m:${+f.i.max / U}`; f.p.classList.toggle('poco', v < 15e4); f.o.textContent = v ? dicho(v) : 'nada'; f.i.setAttribute('aria-valuetext', pesos(v)); }
-    const cuadros = I / U, dieces = Math.floor(cuadros / 10), resto = cuadros % 10; // cada regleta naranja es un millón, como en el colegio
-    $('.entra', tren).replaceChildren(...[...Array(dieces).fill(10), ...(resto ? [resto] : [])].map(n => crea('i', {class: 'regla', style: `--v:${n};--c:${COLOR[n]}`})));
-    $('.sale', tren).replaceChildren(...MES.filter(x => mes[x[0]]).map(x => crea('i', {class: 'regla', style: `--v:${mes[x[0]] / U};--c:${x[5]}`})), ...(queda < 0 ? [crea('i', {class: 'rayado', style: `left:calc(${cuadros}*var(--u));width:calc(${-queda / U}*var(--u))`})] : []));
-    tren.style.setProperty('--i', cuadros); tren.style.setProperty('--s', S / U); tren.classList.toggle('falta', queda < 0); entra.setAttribute('aria-valuetext', pesos(I)); $('.tiene').textContent = `entran ${dicho(I)}`; $('.sobra').textContent = queda < 0 ? `faltan ${dicho(-queda)}` : queda ? `quedan ${dicho(queda)}` : 'justo';
-    const ano = X.cerca(Math.max(0, queda) * 12);
-    $('.mes .dicho p').textContent = junto(queda < 0 ? `Cada mes te faltan ${pesos(-queda)}. Esa diferencia la está poniendo una tarjeta o un préstamo, y por eso la plata no rinde. Lo primero es que el mes cierre en cero${mes.gustos >= -queda ? `: con los gustos en ${dicho(mes.gustos + queda)}, cierra.` : '.'}`
-      : deu > .3 ? `Las deudas se llevan el ${p0(deu)} de lo que ganas. Por encima del 30 % empiezan a ahogar todo lo demás. Empezaría por la que tenga la tasa más alta.`
-      : viv > .45 ? `La vivienda, con los servicios, pesa el ${p0(viv)}. Lo cómodo ronda la tercera parte. No se arregla en un mes, pero conviene saber que por ahí viene la presión.`
-      : gus > .22 ? `Tu mes alcanza, pero los gustos se llevan el ${p0(gus)}. No se trata de quitarlos, sino de decidir cuánto quieres que sean.`
-      : queda / I >= .1 ? `Te quedan ${pesos(queda)} libres. Sepáralos el mismo día que te pagan: en un año son ${ano}. Lo que se deja para el final, el mes se lo lleva.`
-      : queda ? `El mes cierra, con ${pesos(queda)} de margen. Es poco para un imprevisto. Busca un gasto que puedas encoger dos cuadros y ya tienes por dónde empezar a ahorrar.` : 'El mes cierra justo, sin margen para un imprevisto. Encoge una sola regleta, la que menos te duela.');
+  /* ---------- El estado del mes. Al abrir muestra un ejemplo; al escribir, lo prepara el mismo Warren del chat ---------- */
+  const NOMBRE = {vivienda: 'Vivienda', servicios: 'Servicios públicos', mercado: 'Mercado', transporte: 'Transporte', salud: 'Salud', educacion: 'Educación', familia: 'Familia', deudas: 'Deudas', gustos: 'Salidas y gustos', ahorro: 'Ahorro', otros: 'Otros gastos'};
+  const hoja = $('.estado__hoja'), frase = $('#frase');
+  function muestra({ingreso, items, consejos, aviso, ejemplo}) {
+    const g = {}; for (const x of items) (g[x.k] = g[x.k] || {v: 0, de: []}).v += x.v, g[x.k].de.push(x.de);
+    const l = Object.entries(g).sort((a, b) => b[1].v - a[1].v), sale = l.reduce((a, [, x]) => a + x.v, 0), queda = ingreso - sale, tope = Math.max(...l.map(([, x]) => x.v), 1), fila = (c, ...x) => crea('tr', {class: c}, ...x);
+    hoja.replaceChildren(crea('h2', {}, ejemplo ? 'Un mes de ejemplo' : 'Su mes'), crea('table', {}, crea('tbody', {},
+      fila('entra', crea('th', {scope: 'row'}, 'Ingresos'), crea('td', {class: 'barrita'}), crea('td', {class: 'pc'}), crea('td', {}, mil(ingreso))),
+      ...l.map(([k, x]) => fila('gasto', crea('th', {scope: 'row'}, x.de.length === 1 && x.de[0] ? mayus(x.de[0]) : NOMBRE[k] || 'Otros'), crea('td', {class: 'barrita'}, crea('i', {style: `width:${x.v / tope * 100}%`})), crea('td', {class: 'pc'}, junto(p0(x.v / ingreso))), crea('td', {}, mil(x.v)))),
+      fila('queda' + (queda < 0 ? ' falta' : ''), crea('th', {scope: 'row'}, queda < 0 ? 'Le falta' : 'Le queda'), crea('td', {class: 'barrita'}), crea('td', {class: 'pc'}), crea('td', {}, mil(Math.abs(queda)))))),
+    crea('div', {class: 'consejo'}, crea('h3', {}, aviso ? 'Para completarlo' : 'Lo que recomienda Warren'), aviso ? crea('p', {}, junto(aviso)) : crea('ol', {}, ...consejos.map(c => crea('li', {}, junto(c))))));
   }
-  mide();
+  muestra(window.MES);
+  const quita = t => t.replace(/^\d+\. /, '');
+  async function ordena(t) {
+    const b = $('.estado__frase button'), antes = b.textContent; b.disabled = true; b.textContent = 'Ordenando…';
+    try {
+      await window.Chat.carga('warren'); const W = window.Warren, r = W.responder(W.nuevo(), t, {ahora: Date.now(), equipo: false}), d = r.estado && r.estado.d || {}, dice = r.respuestas.map(x => x.texto);
+      if (r.estado.tema !== 'mes' || !d.ingreso || !(d.items || []).length) return dudo(!d.ingreso ? 'Escriba también cuánto le entra al mes. Por ejemplo: «Gano 2 millones, arriendo 700, mercado 400».' : 'Escriba también en qué se le va. Por ejemplo: «arriendo 700, mercado 400, buses 150».');
+      const pasos = dice.find(x => /^\d\. /m.test(x)), falta = dice.find(x => /falta/i.test(x) && x.includes('¿'));
+      muestra({ingreso: d.ingreso, items: d.items, consejos: pasos ? pasos.split('\n').filter(x => /^\d\. /.test(x)).map(quita) : [], aviso: pasos ? '' : falta || 'Agregue los gastos que falten para completar la recomendación.'});
+    } catch (_) { dudo('No fue posible cargar el asistente. Revise su conexión e intente de nuevo.'); } finally { b.disabled = false; b.textContent = antes; }
+  }
+  const dudo = t => hoja.replaceChildren(crea('h2', {}, 'Falta un dato'), crea('div', {class: 'consejo'}, crea('p', {}, t)));
+  $('.estado__frase').onsubmit = e => { e.preventDefault(); const t = frase.value.trim(); if (t) ordena(t); else frase.focus(); };
+  frase.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('.estado__frase').requestSubmit(); } };
 
-  /* ---------- A cuotas, con la tasa máxima legal ---------- */
-  const COSAS = [['Un celular', 18e5], ['Una nevera', 26e5], ['Un viaje', 45e5], ['Una moto', 95e5]], cual = $('.cuotas .cual'), n = $('#n'), mv = Q.mvDe(cifra.usura), b2 = $('.barra2'); let precio = 26e5;
-  $('#mesusura').textContent = cifra.usuraMes;
+  /* ---------- Las deudas: el mismo plan que calcula en el chat ---------- */
+  const DEUDAS = [['Tarjeta', 4e6, 28, 2e5], ['Préstamo', 6e6, 22, 32e4]], cuerpo = $('.saldos tbody'), extra = $('#adicional'), lienzo = $('.grafica__lienzo');
+  const casilla = (v, rotulo, signo) => { const i = crea('input', {inputmode: 'numeric', autocomplete: 'off', 'aria-label': rotulo, value: signo ? v : limpio(v)}); i.oninput = () => { if (signo) i.value = i.value.replace(/[^\d,]/g, '').slice(0, 5); else enPesos(i); calcula(); }; return signo ? crea('span', {class: 'con-signo'}, i, crea('i', {}, '%')) : i; };
+  DEUDAS.forEach(([n, s, t, c]) => cuerpo.append(crea('tr', {}, crea('td', {}, n), crea('td', {}, casilla(s, `Saldo: ${n}`)), crea('td', {}, casilla(t, `Tasa anual: ${n}`, true)), crea('td', {}, casilla(c, `Cuota: ${n}`)))));
+  const lee = () => $$('tr', cuerpo).map(tr => { const [s, t, c] = $$('input', tr); return {saldo: num(s), mv: Q.mvDe((+t.value.replace(',', '.') || 0) / 100), cuota: num(c)}; }).filter(d => d.saldo);
+  function serie(deudas, mas, ordenado) { // el saldo total al final de cada mes
+    const l = deudas.map(d => ({s: d.saldo, mv: d.mv, c: d.cuota})), S = [l.reduce((a, d) => a + d.s, 0)], tot = l.reduce((a, d) => a + d.c, 0) + mas;
+    for (let m = 0; m < 240 && l.some(d => d.s > .5); m++) { let bolsa = tot; for (const d of l) d.s *= 1 + d.mv; for (const d of l) { const p = Math.min(d.s, d.c, ordenado ? bolsa : Infinity); d.s -= p; bolsa -= p; } if (ordenado) for (const d of [...l].sort((a, b) => b.mv - a.mv || a.s - b.s)) { const p = Math.min(d.s, bolsa); d.s -= p; bolsa -= p; } S.push(l.reduce((a, d) => a + d.s, 0)); }
+    return S;
+  }
+  const plazo = m => { const a = Math.floor(m / 12), r = m % 12; return m < 24 ? `${m} ${m === 1 ? 'mes' : 'meses'}` : `${a} años${r ? ` y ${r} ${r === 1 ? 'mes' : 'meses'}` : ''}`; };
+  function calcula() {
+    const D = lee(), mas = +extra.value, cifras = $('.cifras'); $('#cuanto').textContent = pesos(mas); extra.setAttribute('aria-valuetext', pesos(mas));
+    const ahogada = D.find(d => d.cuota <= d.saldo * d.mv); if (!D.length || ahogada) { lienzo.replaceChildren(); return cifras.replaceChildren(crea('p', {class: 'aviso'}, !D.length ? 'Escriba el saldo, la tasa y la cuota de sus deudas.' : 'Una de las cuotas no alcanza a cubrir los intereses del mes: así, esa deuda nunca termina. Suba la cuota para ver el plan.')); }
+    const hoy = Q.plan(D, 0, 'nada'), con = Q.plan(D, mas, 'cara'), a = serie(D, 0, false), b = serie(D, mas, true); dibuja(a, b);
+    cifras.replaceChildren(...[['Como va hoy', plazo(hoy.meses)], ['Con el plan', plazo(con.meses), 1], ['Intereses hoy', pesos(Math.round(hoy.intereses))], ['Intereses que ahorra', pesos(Math.max(0, Math.round(hoy.intereses - con.intereses))), 1]].map(([t, v, g]) => crea('p', g ? {class: 'gana'} : {}, crea('b', {}, junto(v)), t)));
+  }
+  let ultimo = null;
+  function dibuja(a, b) {
+    ultimo = [a, b]; const W = lienzo.clientWidth || 640, H = Math.max(280, Math.min(400, W * .6)), ml = 34, mr = 14, mt = 34, mb = 38, N = Math.max(a.length, b.length) - 1, techo = a[0] * 1.06, paso = [5e5, 1e6, 2e6, 5e6, 1e7, 2e7, 5e7].find(p => techo / p <= 6) || 1e8, x = m => ml + (W - ml - mr) * m / N, y = v => H - mb - (H - mt - mb) * v / techo;
+    const g = []; for (let v = 0; v <= techo; v += paso) g.push(traza('line', {x1: ml, x2: W - mr, y1: y(v), y2: y(v), stroke: v ? '#dfe5eb' : '#7d8b99'}), traza('text', {x: ml - 10, y: y(v) + 4.5, 'text-anchor': 'end', fill: '#53606e'}, String(v / 1e6).replace('.', ',')));
+    const cada = N > 60 ? 24 : N > 30 ? 12 : 6; for (let m = 0; m <= N; m += cada) g.push(traza('text', {x: x(m), y: H - mb + 24, 'text-anchor': m ? 'middle' : 'start', fill: '#53606e'}, m ? `${m}` : 'hoy'));
+    const ruta = s => s.map((v, m) => `${m ? 'L' : 'M'}${x(m).toFixed(1)} ${y(v).toFixed(1)}`).join(''), punta = (s, c) => traza('circle', {cx: x(s.length - 1), cy: y(0), r: 6, fill: c, stroke: '#fff', 'stroke-width': 2}), nombre = (s, c, t, lado) => { const m = Math.round((s.length - 1) * (lado > 0 ? .5 : .42)); return traza('text', {x: x(m) + lado * 14, y: y(s[m]) + (lado > 0 ? -8 : 16), 'text-anchor': lado > 0 ? 'start' : 'end', fill: c, 'font-weight': 700, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke'}, t); };
+    lienzo.replaceChildren(traza('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Saldo de las deudas mes a mes: como va hoy termina en ${plazo(a.length - 1)}, y con el plan, en ${plazo(b.length - 1)}`}, traza('text', {x: 0, y: 10, fill: '#53606e'}, 'Lo que debe, en millones de pesos, según los meses'), ...g,
+      traza('path', {d: `${ruta(a)}L${b.map((v, m) => [x(m).toFixed(1), y(v).toFixed(1)].join(' ')).reverse().join('L')}Z`, fill: '#dde8f3'}), traza('path', {d: ruta(a), fill: 'none', stroke: '#7d8b99', 'stroke-width': 2.5}), traza('path', {d: ruta(b), fill: 'none', stroke: '#17406d', 'stroke-width': 3.5}), punta(a, '#53606e'), punta(b, '#17406d'), nombre(a, '#53606e', 'Como va hoy', 1), nombre(b, '#17406d', 'Con el plan', -1)));
+  }
+  extra.oninput = calcula; alAncho(lienzo, () => ultimo && dibuja(...ultimo)); calcula();
+
+  /* ---------- Las compras a cuotas, a la tasa máxima legal ---------- */
+  const mv = Q.mvDe(cifra.usura), precio = $('#precio'), filas = $('.plazos tbody'), PLAZOS = [1, 6, 12, 24, 36, 48]; $('[data-mes-usura]').textContent = `${cifra.usuraMes}: ${pct(cifra.usura, 2)} anual`;
   function financia() {
-    const m = +n.value, c = Q.cuota(precio, mv, m), una = m === 1, tot = una ? precio : c * m, mas = tot - precio, tope = Q.cuota(precio, mv, 48) * 48, corta = Math.max(3, Math.round(m / 3)), menos = mas - (Q.cuota(precio, mv, corta) * corta - precio);
-    b2.style.cssText = `--p:${precio / tope * 100}%;--x:${mas / (tope - precio) * 100}%`; b2.classList.toggle('una', una); $('#vale').textContent = pesos(precio); $('#demas').textContent = pesos(mas);
-    $('#ncuotas').textContent = una ? 'A una cuota' : `A ${m} cuotas`; $('#cuotames').textContent = una ? 'sin intereses' : `de ${pesos(redondo(c))}`; n.setAttribute('aria-valuetext', una ? 'una cuota' : `${m} cuotas`);
-    $('.cuotas .fallo').textContent = junto(una ? 'A una sola cuota la tarjeta no cobra intereses. Es la única forma de usarla gratis.' : m <= 6 ? `Pagas ${dicho(redondo(mas))} de más. Si no puede esperar, es un costo que se aguanta.` : `Pagas ${dicho(redondo(mas))} de más, un ${p0(mas / precio)} del precio. A ${corta} cuotas te ahorras ${dicho(redondo(menos))}, y si puede esperar, guardando ${dicho(redondo(c))} al mes juntas el precio completo en ${Math.ceil(precio / c)} meses.`);
+    const v = num(precio), tope = Q.cuota(v, mv, 48) * 48; if (!v) { filas.replaceChildren(); $('.cuotas .conclusion').textContent = 'Escriba el valor de la compra.'; return; }
+    filas.replaceChildren(...PLAZOS.map(m => { const c = m === 1 ? v : Q.cuota(v, mv, m), t = c * m, i = t - v; return crea('tr', {}, crea('th', {scope: 'row'}, m === 1 ? 'Una cuota' : junto(`${m} cuotas`)), crea('td', {}, pesos(Math.round(c))), crea('td', {class: i ? 'interes' : ''}, i ? pesos(Math.round(i)) : 'Sin intereses'), crea('td', {class: 'total'}, pesos(Math.round(t))), crea('td', {class: 'solo-ancho', 'aria-hidden': 'true'}, crea('span', {class: 'reparto'}, crea('i', {style: `width:${v / tope * 100}%`}), crea('i', {style: `width:${i / tope * 100}%`})))); }));
+    const c36 = Q.cuota(v, mv, 36), i36 = c36 * 36 - v; $('.cuotas .conclusion').textContent = junto(`A 36 cuotas paga ${p0(i36 / v)} más de lo que vale. Si puede esperar y guarda esos mismos ${pesos(redondo(c36))} al mes, reúne el precio completo en ${Math.ceil(v / c36)} meses.`);
   }
-  COSAS.forEach(([t, v]) => cual.append(crea('button', {type: 'button', 'aria-pressed': v === precio, onclick: e => { precio = v; $$('button', cual).forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget)); financia(); }}, t)));
-  n.oninput = financia; financia();
+  precio.oninput = () => { enPesos(precio); financia(); }; financia();
 
-  /* ---------- El cuaderno: lo lleva el mismo Warren que atiende el chat ---------- */
-  const BASE = [['me pagaron 1,4 millones', 'quincena', 1.4e6, 1, 3], ['186 mil en mercado', 'mercado', 186e3, 0, 2], ['14 mil en taxi', 'taxi', 14e3, 0, 1], ['32 mil en farmacia', 'farmacia', 32e3, 0, 1]];
-  const cuerpo = $('.libro tbody'), campo = $('#gasto'), resp = $('.respuesta'), MESES = X.MESES; let libro = null;
-  const fechaC = ms => { const d = new Date(F.dia(ms)); return `${d.getUTCDate()} ${MESES[d.getUTCMonth()].slice(0, 3)}`; }, mil = v => pesos(v).replace('$', '');
-  function pinta(l, nuevas) { // [fecha, categoría, detalle, valor, 1 si entró]
-    let van = 0; const f = l.map(x => { van += x[4] ? x[3] : -x[3]; return [fechaC(x[0]), x[2] === 'ingreso' ? 'me pagaron' : x[2], x[4] ? mil(x[3]) : '', x[4] ? '' : mil(x[3]), mil(van).replace('-', '−'), x[4]]; }).slice(-8);
-    cuerpo.replaceChildren(...f.map((x, i) => crea('tr', i >= f.length - nuevas ? {class: 'nueva'} : {}, ...x.slice(0, 5).map((v, j) => { const celular = j === 3 && x[5]; return crea('td', celular ? {class: 'en'} : {}, celular && matchMedia('(max-width:999px)').matches ? `+${x[2]}` : v); }))));
-    $$('.nueva', cuerpo).forEach((tr, i) => $$('td', tr).forEach((td, j) => { td.style.animationDelay = `${i * .5 + j * .12}s`; }));
-  }
-  pinta(BASE.map(([, de, v, en, d]) => [AHORA - d * F.DIA, '', de, v, en]), 0);
-  resp.replaceChildren(crea('p', {}, 'Escríbeme el próximo. Yo lo sumo y te digo cómo vas.'));
-  async function apunta(t) {
-    campo.value = ''; resp.replaceChildren(crea('p', {}, 'Anotando…'));
-    try { await window.Chat.carga('warren'); } catch (_) { return resp.replaceChildren(crea('p', {}, 'No pude abrir el cuaderno. Revisa tu conexión y vuelve a intentarlo.')); }
-    const L = window.Warren, di = (m, a) => { const r = L.responder(libro, m, {ahora: a}); libro = r.estado; return r; };
-    if (!libro) { di('hola', AHORA - 4 * F.DIA); libro.yo.pidio = 9; for (const [m, de,,, d] of BASE) { di(m, AHORA - d * F.DIA); const x = libro.x.libro.m.slice(-1)[0]; if (x) x[2] = de; } }
-    const antes = libro.x.libro.m.length, r = di(t, Date.now()), ahora = libro.x.libro ? libro.x.libro.m : [];
-    resp.replaceChildren(...r.respuestas.filter(x => !x.literal).flatMap(x => parrafos(x.texto))); pinta(ahora, Math.max(0, ahora.length - antes));
-  }
-  $('.anota').onsubmit = e => { e.preventDefault(); const t = campo.value.trim(); if (t) apunta(t); else campo.focus(); };
-  ['45 en mercado y 12 en bus', 'ayer 60 mil de gasolina', 'me pagaron 300 mil', '150 mil de tope para salidas', '¿cuánto llevo?'].forEach(t => $('.ejemplos').append(crea('button', {type: 'button', onclick: () => apunta(t)}, t)));
-
-  /* ---------- La promesa: cada cuadro, 250 mil ---------- */
-  const r = $('#pct'), cols = $('.columnas'), alto = 4 * (1 + cifra.cdt), esc = $('.escalera'), maxMes = Q.mvDe(cifra.usura); esc.style.setProperty('--h', alto);
-  const pc = x => `${String(x).replace('.', ',')} %`; $('.cdtdice').textContent = `un CDT: ${dicho(redondo(1e6 * (1 + cifra.cdt)))}`;
+  /* ---------- Las ofertas: todo en tasa anual ---------- */
+  const oferta = $('#oferta'), tasas = $('.tasas'), pc = x => `${String(x).replace('.', ',')} %`;
   function promete() {
-    const x = +r.value, fin = 1e6 * Math.pow(1 + x / 100, 12), a = Math.pow(1 + x / 100, 12) - 1;
-    cols.replaceChildren(...Array.from({length: 13}, (_, m) => { const h = 4 * Math.pow(1 + x / 100, m), d = Math.floor(h / 10), s = h - d * 10; return crea('div', {}, ...Array(Math.min(4, d)).fill(0).map(() => crea('i', {style: `--h:10;--c:${COLOR[10]}`})), ...(s > .05 && d < 4 ? [crea('i', {style: `--h:${s};--c:${COLOR[Math.max(1, Math.min(10, Math.round(s)))]}`})] : [])); }));
-    esc.style.setProperty('--f', Math.min(13, 4 * fin / 1e6)); esc.classList.toggle('alta', 4 * fin / 1e6 > 12.6); $('.findice').textContent = dicho(redondo(fin));
-    $('#ofrece').textContent = pc(x); r.setAttribute('aria-valuetext', `${pc(x)} cada mes`);
-    $('.promesa .fallo').textContent = junto(x <= 1 ? `Un ${pc(x)} al mes es un ${p0(a)} al año: lo que paga hoy un CDT. Es una oferta normal. Aun así, comprueba que la entidad esté vigilada.` : x <= 1.5 ? `Es un ${p0(a)} al año, por encima de un CDT. Puede ser de verdad, pero entonces tiene riesgo: pregunta qué pasa si sale mal.` : x < maxMes * 100 ? `Es un ${p0(a)} al año. Nadie paga eso sin riesgo, y si te dicen «garantizado», desconfía.` : `Es un ${p0(a)} al año, y tu millón se volvería ${dicho(redondo(fin))}. La ley ni siquiera deja cobrar más del ${pct(cifra.usura, 1)} por un crédito de consumo. Quien dice que paga más, está repartiendo la plata de los que entran detrás de ti.`);
+    const x = +oferta.value, a = Q.eaDe(x / 100), tope = Math.max(a, cifra.usura) * 1.02, normal = a <= cifra.cdt * 1.15, l = [['Inflación', `DANE, ${cifra.inflacionMes}`, cifra.inflacion], ['CDT a un año', `Promedio, ${cifra.cdtMes}`, cifra.cdt], ['Tasa máxima legal de un crédito', `Superintendencia Financiera, ${cifra.usuraMes}`, cifra.usura], ['Lo que le ofrecen', `${pc(x)} mensual, llevado a un año`, a, normal ? 'normal' : 'le-ofrecen']];
+    $('#ofrece').textContent = $('#ofrecen').textContent = junto(pc(x)); oferta.setAttribute('aria-valuetext', `${pc(x)} mensual, ${p0(a)} anual`);
+    tasas.replaceChildren(...l.map(([n, s, v, c]) => crea('div', {class: c || ''}, crea('dt', {}, n, crea('small', {}, junto(s))), crea('dd', {}, crea('i', {style: `width:calc((100% - 5.2em) * ${(v / tope).toFixed(4)})`}), junto(v > 1 ? p0(v) : p1(v))))));
+    $('.ofertas .conclusion').textContent = junto(normal ? `Un ${pc(x)} mensual equivale a ${p1(a)} al año, cerca de lo que paga hoy un CDT. Es una oferta normal. Aun así, compruebe que la entidad esté vigilada.` : a < cifra.usura ? `Un ${pc(x)} mensual equivale a ${p1(a)} al año. Una ganancia así existe, pero con riesgo de perder. Si se la garantizan, desconfíe.` : `Un ${pc(x)} mensual equivale a ${p0(a)} al año. La ley ni siquiera permite cobrar más de ${p1(cifra.usura)} por un crédito de consumo. Quien promete más suele pagar con el dinero de los que llegan después.`);
   }
-  r.oninput = promete; promete();
+  oferta.oninput = promete; promete();
 
-  /* ---------- Las frases: se mandan al teléfono de la portada ---------- */
-  ['Gano 2,5 millones y no me alcanza', 'Gasté 45 en mercado y 12 en taxi', 'Debo en tres tarjetas y no sé por dónde empezar', '¿Me alcanza para una moto de 9 millones?', '¿Cuánto me llega de un sueldo de 2,8 millones?', 'Quiero ahorrar 6 millones para diciembre', 'Me ofrecen 10 % mensual, ¿será verdad?', 'Me echaron, ¿cuánto me deben?'].forEach(t => $('.lineas').append(crea('li', {}, crea('button', {type: 'button', onclick: () => { $('#telefono').scrollIntoView({block: 'center'}); telefono.escribir(t); }}, t))));
+  /* ---------- Las cifras oficiales, con su fecha ---------- */
+  const A = cifra.ano, DECRETO = {2026: ['Vigente hasta el 31 de diciembre', 'Vigente hasta el 31 de diciembre', 'Resolución DIAN 000238 de 2025'], 2027: ['Decreto 1985 de 2026', 'Decreto 1986 de 2026', 'Resolución DIAN 000045 de 2026']}[A];
+  $('.oficiales tbody').append(...[[`Salario mínimo ${A}`, pesos(cifra.smmlv), DECRETO[0]], [`Auxilio de transporte ${A}`, pesos(cifra.aux), DECRETO[1]], [`UVT ${A}`, pesos(cifra.uvt), DECRETO[2]], ['Tasa máxima de consumo', pct(cifra.usura, 2), `Superintendencia Financiera, ${cifra.usuraMes}`], ['Inflación anual', pct(cifra.inflacion, 2), `DANE, ${cifra.inflacionMes}`], ['CDT a un año, promedio', pct(cifra.cdt, 2), `Banco de la República, ${cifra.cdtMes}`], ['Tasa de intervención', pct(cifra.banrep, 2), `Banco de la República, ${cifra.cdtMes}`]].map(([n, v, f]) => crea('tr', {}, crea('th', {scope: 'row'}, n), crea('td', {}, junto(v)), crea('td', {}, junto(f)))));
 })();
