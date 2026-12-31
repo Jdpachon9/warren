@@ -15,7 +15,7 @@
   /* El lienzo dice qué forma lleva en data-grabado; el color y el grosor salen de sus estilos (color y --trazo) */
   function pone(c) {
     const L = lineas(c.dataset.grabado), x = c.getContext('2d'); let hecho = 0, cuadro = 0;
-    function prepara() { const q = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, s = getComputedStyle(c); if (!w) return 0; c.width = c.height = Math.round(w * q); x.lineWidth = (parseFloat(s.getPropertyValue('--trazo')) || .7) * q; x.strokeStyle = s.color; x.lineJoin = 'round'; return c.width / 2; }
+    function prepara() { const q = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, s = getComputedStyle(c); if (!w) return 0; c.width = c.height = Math.min(2400, Math.round(w * q)); x.lineWidth = (parseFloat(s.getPropertyValue('--trazo')) || .7) * q; x.strokeStyle = s.color; x.lineJoin = 'round'; return c.width / 2; }
     function traza(R, de, a) { const e = R * .985; x.beginPath(); for (const P of L) { const n = P.length / 2 - 1, i0 = Math.floor(n * de), i1 = Math.ceil(n * a); x.moveTo(R + e * P[2 * i0], R + e * P[2 * i0 + 1]); for (let i = i0 + 1; i <= i1; i++) x.lineTo(R + e * P[2 * i], R + e * P[2 * i + 1]); } x.stroke(); }
     const entero = () => { cancelAnimationFrame(cuadro); const R = prepara(); if (R) { traza(R, 0, 1); hecho = 1; } };
     function graba() { const R = prepara(); if (!R) return; const t0 = performance.now(), dura = +c.dataset.dura || 2200; let antes = 0; const paso = t => { const a = Math.min(1, (t - t0) / dura), va = 1 - (1 - a) ** 3; if (va > antes) { traza(R, antes, va); antes = va; } if (a < 1) cuadro = requestAnimationFrame(paso); else hecho = 1; }; cuadro = requestAnimationFrame(paso); }
