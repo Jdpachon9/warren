@@ -51,7 +51,8 @@
     return {decir, empezar, parar, foto, voz: f => { ia = f; }, get estado() { return estado; }};
   };
 
-  /* Trae el motor solo cuando alguien va a conversar */
-  const V = ((document.currentScript || {}).src || '').match(/\?v=\w+|$/)[0]; // el mismo número de versión con el que se cargó este archivo
-  window.Chat.carga = (q, base = '') => { const l = ['motor/texto', 'motor/fechas', 'motor/trato', 'motor/usted', 'motor/charla'].concat({violeta: ['cifras', 'saber', 'temas', 'temas2', 'siniestros', 'violeta'], warren: ['cifras', 'cuentas', 'saber', 'temas', 'temas2', 'libro', 'warren']}[q].map(x => `${q}/${x}`), 'motor/voz'), hay = new Set([...document.scripts].map(s => (s.getAttribute('src') || '').split('?')[0])); return l.map(x => `${base}${x}.js`).filter(x => !hay.has(x)).reduce((p, src) => p.then(() => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src + V; s.onload = ok; s.onerror = no; document.head.append(s); })), Promise.resolve()); };
+  /* Trae el motor cuando alguien va a usarlo: los archivos bajan a la vez y se ejecutan en orden */
+  const V = ((document.currentScript || {}).src || '').match(/\?v=\w+|$/)[0], MOTOR = ['motor/texto', 'motor/fechas', 'motor/trato', 'motor/usted', 'motor/charla'], OFICIO = {violeta: ['cifras', 'saber', 'temas', 'temas2', 'siniestros', 'violeta'], warren: ['cifras', 'cuentas', 'saber', 'temas', 'temas2', 'libro', 'warren']}, trae = {};
+  const baja = src => new Promise((ok, no) => { const s = document.createElement('script'); s.async = false; s.src = src + V; s.onload = ok; s.onerror = () => { s.remove(); no(new Error(src)); }; document.head.append(s); });
+  window.Chat.carga = q => trae[q] = trae[q] || (() => { const hay = new Set([...document.scripts].map(s => (s.getAttribute('src') || '').split('?')[0])); return Promise.all([...MOTOR, ...OFICIO[q].map(x => `${q}/${x}`), 'motor/voz'].map(x => x + '.js').filter(x => !hay.has(x)).map(baja)).catch(e => { delete trae[q]; throw e; }); })();
 })();

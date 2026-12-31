@@ -31,6 +31,8 @@
   }
   const dudo = t => hoja.replaceChildren(crea('h2', {}, 'Falta un dato'), crea('div', {class: 'consejo'}, crea('p', {}, t)));
   $('.estado__frase').onsubmit = e => { e.preventDefault(); const t = frase.value.trim(); if (t) ordena(t); else frase.focus(); };
+  const crece = () => { frase.style.height = 'auto'; frase.style.height = `${frase.scrollHeight + frase.offsetHeight - frase.clientHeight}px`; }; frase.addEventListener('input', crece); alAncho(frase, crece); document.fonts.ready.then(crece); // la casilla muestra la frase completa
+  const prepara = () => window.Chat.carga('warren').catch(() => {}); frase.addEventListener('focus', prepara, {once: true}); addEventListener('load', () => setTimeout(prepara, 1500)); // el asistente queda listo antes de que lo usen
   frase.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('.estado__frase').requestSubmit(); } };
 
   /* ---------- Las deudas: el mismo plan que calcula en el chat ---------- */
