@@ -1,0 +1,4 @@
+// node habla.js violeta|warren "mensaje 1" "mensaje 2" …  → conversación en la terminal
+const [, , quien, ...ms] = process.argv, A = require(`../${quien}/${quien}.js`); let st = A.nuevo(), ahora = +process.env.AHORA || Date.UTC(2027, 0, 13, 15);
+for (const m of ms) { if (m[0] === '+') { ahora += +m.slice(1) * 36e5; continue; } console.log(`\n\x1b[1m> ${m}\x1b[0m`); const r = A.responder(st, m, {ahora, perfil: process.env.PERFIL}); st = r.estado; ahora += 6e4; for (const x of r.respuestas) console.log((x.fijo ? '▌ ' : '  ') + x.texto.replace(/\n/g, '\n' + (x.fijo ? '▌ ' : '  '))); console.log(`\x1b[2m  [${r.chips.join(' | ')}]${r.entendido ? '' : ' NO ENTENDIÓ'}${r.acciones.length ? ' ' + JSON.stringify(r.acciones) : ''}\x1b[0m`); }
+if (process.env.EST) console.log(JSON.stringify(st, null, 1));

@@ -1,0 +1,119 @@
+warren | meta.tiene | nada | 0
+warren | meta.tiene | no tengo | 0
+warren | meta.tiene | cero | 0
+warren | meta.tiene | un millón | 1000000
+warren | meta.tiene | como 300 | 300000
+warren | meta.tiene | no, nada | 0
+warren | meta.tiene | muy poquito | 0
+warren | meta.tiene | ya tengo 2 millones | 2000000
+warren | meta.tiene | apenas voy a empezar | 0
+warren | fondo.fijo | fijo | true
+warren | fondo.fijo | no es fijo | false
+warren | fondo.fijo | varía | false
+warren | fondo.fijo | depende del mes | false
+warren | fondo.fijo | tengo contrato | true
+warren | fondo.fijo | soy independiente | false
+warren | fondo.fijo | estable | true
+warren | fondo.fijo | a veces más a veces menos | false
+warren | fondo.fijo | por comisiones | false
+warren | fondo.fijo | indefinido | true
+warren | fondo.tiene | nada | 0
+warren | fondo.tiene | no tengo nada | 0
+warren | fondo.tiene | 1 millón | 1000000
+warren | fondo.tiene | no mucho, como 400 mil | 400000
+warren | fondo.tiene | cero pesos | 0
+warren | invertir.plazo | en un año | 12
+warren | invertir.plazo | no la necesito | 120
+warren | invertir.plazo | ya casi | 1
+warren | invertir.plazo | en diciembre | 11
+warren | invertir.plazo | en 5 años | 60
+warren | invertir.plazo | no sé | no sabe
+warren | invertir.plazo | largo plazo | 180
+warren | invertir.plazo | cuando me pensione | 180
+warren | invertir.plazo | en unos meses | 6
+warren | invertir.plazo | por ahora no | 120
+warren | invertir.plazo | para el otro año | 12
+warren | invertir.plazo | cuando quiera sacarla | 3
+warren | invertir.baja | la saco | "saco"
+warren | invertir.baja | no la saco | "espero"
+warren | invertir.baja | espero | "espero"
+warren | invertir.baja | me muero | "saco"
+warren | invertir.baja | no haría nada | "espero"
+warren | invertir.baja | invierto más | "compro"
+warren | invertir.baja | me daría mucho miedo | "saco"
+warren | invertir.baja | la dejo quieta | "espero"
+warren | invertir.baja | vendo todo | "saco"
+warren | invertir.baja | no sé | no sabe
+warren | invertir.baja | aguanto | "espero"
+warren | invertir.baja | no la sacaría | "espero"
+warren | sueldo.tipo | empleado | "empleado"
+warren | sueldo.tipo | soy independiente | "independiente"
+warren | sueldo.tipo | por prestación | "independiente"
+warren | sueldo.tipo | contrato a término fijo | "empleado"
+warren | sueldo.tipo | no soy empleado, soy contratista | "independiente"
+warren | sueldo.tipo | OPS | "independiente"
+warren | sueldo.tipo | nómina | "empleado"
+warren | sueldo.tipo | contrato indefinido | "empleado"
+warren | sueldo.tipo | freelance | "independiente"
+warren | extra.caras | no | 0
+warren | extra.caras | no debo nada | 0
+warren | extra.caras | sí, 3 millones en la tarjeta | 3000000
+warren | extra.caras | nada | 0
+warren | extra.caras | la tarjeta, como 2 millones | 2000000
+warren | extra.caras | no tengo deudas | 0
+warren | extra.caras | sí | no entendió
+warren | extra.caras | solo la casa | 0
+warren | extra.meses | ninguno | 0
+warren | extra.meses | nada | 0
+warren | extra.meses | dos meses | 2
+warren | extra.meses | no tengo | 0
+warren | extra.meses | tres | 3
+warren | extra.meses | como medio mes | 0
+warren | extra.meses | un año | 12
+warren | apretado.que | el arriendo y los servicios | ["arriendo","servicios"]
+warren | apretado.que | nada todavía | []
+warren | apretado.que | la tarjeta | ["banco"]
+warren | apretado.que | no en el arriendo, en la tarjeta | ["banco"]
+warren | apretado.que | todo | ["arriendo","servicios","banco"]
+warren | apretado.que | el colegio de los niños | ["colegio"]
+warren | apretado.que | el gota a gota | ["gota"]
+warren | apretado.que | estoy al día pero no me va a alcanzar | []
+warren | apretado.que | la cuota del carro | ["banco"]
+warren | apretado.que | la EPS | ["salud"]
+warren | apretado.cuanto | estoy al día | 0
+warren | apretado.cuanto | un mes | 30
+warren | apretado.cuanto | no he dejado de pagar | 0
+warren | apretado.cuanto | dos meses | 61
+warren | apretado.cuanto | más de un año | 370
+warren | apretado.cuanto | desde octubre | 90
+warren | apretado.cuanto | este mes no pude | 15
+warren | apretado.cuanto | apenas esta quincena | 15
+warren | apretado.cuanto | no me he atrasado | 0
+warren | apretado.entra | nada | 0
+warren | apretado.entra | no me entra nada | 0
+warren | apretado.entra | 500 mil | 500000
+warren | apretado.entra | el mínimo | 1927746
+warren | apretado.entra | cero | 0
+warren | apretado.entra | lo que me da mi mamá | no entendió
+warren | apretado.entra | unos 300 | 300000
+warren | pareja.otro | nada | 0
+warren | pareja.otro | no trabaja | 0
+warren | pareja.otro | no gana nada | 0
+warren | pareja.otro | 2 millones | 2000000
+warren | pareja.otro | el mínimo | 1927746
+warren | pareja.otro | lo mismo | 3000000
+warren | pareja.otro | gana más que yo, 4 millones | 4000000
+warren | pareja.otro | está sin trabajo | 0
+warren | vivienda.inicial | nada | 0
+warren | vivienda.inicial | no tengo | 0
+warren | vivienda.inicial | 20 millones | 20000000
+warren | vivienda.inicial | cesantías por 8 millones | 8000000
+warren | vivienda.inicial | todavía nada | 0
+warren | vivienda.inicial | 15 y un subsidio de 30 | 45000000
+warren | vivienda.ea | no | 0.13
+warren | vivienda.ea | 12 | 0.12
+warren | vivienda.ea | me ofrecieron 11,5 % | 0.115
+warren | vivienda.ea | no todavía | 0.13
+warren | vivienda.ea | en UVR + 7 | 0.1408
+warren | vivienda.ea | usa 13 | 0.13
+warren | vivienda.ea | no sé | 0.13

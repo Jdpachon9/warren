@@ -1,0 +1,550 @@
+no me alcanza la plata | apretado
+la plata no me rinde | noahorro
+no sé en qué se me va la plata | noahorro
+me gasto todo apenas me pagan | noahorro
+llego pelado a fin de mes | apretado
+estoy en la olla | apretado
+estoy vaciado | apretado
+estoy ahorcado con las deudas | apretado
+estoy hasta el cuello | apretado
+debo hasta la camisa | apretado
+quiero organizarme | mes
+quiero organizar mi vida financiera | mes
+ayúdame con mi presupuesto | mes
+hazme un presupuesto | mes
+gano 2 millones y no me alcanza | mes
+gano el mínimo y pago arriendo | mes
+gano 3.500.000 al mes, soy soltero | mes
+me gano un salario mínimo y tengo dos hijos | mes
+me pagan quincenal 900 mil | mes
+soy independiente y gano diferente cada mes | variable
+no tengo ingresos fijos | variable
+trabajo por días | variable
+soy ama de casa | mes
+soy estudiante y quiero aprender a manejar plata | mes
+tengo 17 años y quiero ahorrar | meta
+estoy pensionado | mes
+mi pensión no me alcanza | apretado
+vivo con mis papás y quiero ahorrar | meta
+debo 3 millones en la tarjeta de crédito | deudas
+debo en 4 tarjetas | deudas
+debo 5 millones a mi mamá | deudas
+le debo al gota a gota | gota
+tengo un gota a gota y me están amenazando | charla
+me van a embargar el sueldo | apretado
+me llegó un embargo | embargo
+me están llamando a cobrar todo el día | cobradores
+me llaman al trabajo a cobrarme | cobradores
+me reportaron en datacrédito | reporte
+estoy reportado, cómo salgo | reporte
+cómo limpio mi datacrédito | reporte
+me ofrecen borrar el reporte por 200 mil | oferta
+cuánto dura el reporte negativo | reporte
+quiero hacer un acuerdo de pago | reestructurar
+el banco no me quiere refinanciar | reestructurar
+me ofrecen unificar mis deudas | deudas
+compra de cartera me conviene? | cartera
+qué es compra de cartera | cartera
+pago el mínimo de la tarjeta, está mal? | minimo
+la tarjeta me cobra 28% de interés | deudas
+cuánto me cobran de intereses si debo 2 millones | deudas
+diferí a 36 cuotas | credito
+compré un televisor a 24 cuotas | credito
+quiero comprar una moto a crédito | credito
+quiero comprar carro | meta
+me prestan 10 millones a 36 meses al 2% mensual | credito
+cuánto pago por un crédito de 20 millones a 5 años | credito
+necesito 5 millones urgente | plataurgente
+necesito plata ya | plataurgente
+dónde me prestan estando reportado | prestamoreportado
+me ofrecen un crédito pero tengo que consignar primero | oferta
+me piden 300 mil para desembolsar el crédito | oferta
+me llegó un mensaje de que gané un premio | oferta
+me escribió un gringo que quiere invertir conmigo | oferta
+conocí a alguien por internet y me pide plata | oferta
+me robaron el celular y vaciaron mi nequi | vaciaron
+me hicieron una transferencia por error | plataajena
+transferí a una cuenta equivocada | transfierror
+le consigné a un estafador | oferta
+caí en una estafa | oferta
+invertí en una página y no me dejan sacar la plata | oferta
+me ofrecen 10% mensual | oferta
+un amigo me metió en un negocio de criptomonedas | oferta
+qué es bitcoin | cripto
+debería comprar dólares? | dolar
+el dólar va a subir? | dolar
+quiero invertir en la bolsa | invertir
+quiero invertir en acciones de ecopetrol | invertir
+cómo compro acciones | acciones
+tengo 20 millones guardados debajo del colchón | invertir
+tengo 500 mil, en qué los invierto | invertir
+quiero poner a producir mi plata | invertir
+qué es un cdt | cdtcomo
+cuánto rinde un cdt de 10 millones a 6 meses | cdtcuanto
+es mejor un cdt o una cuenta de ahorros | cdtcomo
+dónde abro un cdt | invertir
+qué banco paga más | dondeguardo
+me conviene pagar la deuda o ahorrar | deudaoahorro
+pago la deuda o invierto | deudaoahorro
+quiero comprar casa | vivienda
+cuánto debo ganar para comprar una casa de 150 millones | vivienda
+cuánto me presta el banco si gano 3 millones | capacidad
+me conviene arrendar o comprar | arriendocompro
+subsidio de vivienda | subsidiovivienda
+qué es leasing | leasing
+uvr o pesos | pesosuvr
+quiero abonar a mi crédito de vivienda | abonovivienda
+puedo vender mi casa si debo hipoteca | venderhipoteca
+quiero ahorrar para la universidad de mi hija | meta
+quiero ahorrar para un viaje | meta
+quiero ahorrar pero no soy capaz | noahorro
+nunca he podido ahorrar | noahorro
+cuánto debería ahorrar | cuantoahorrar
+qué porcentaje ahorro | cuantoahorrar
+regla 50 30 20 | cuantoahorrar
+cómo ahorro en el mercado | mercadoahorro
+cómo gasto menos | noahorro
+gasto mucho en domicilios | domicilios
+soy comprador compulsivo | compulsivo
+no puedo parar de comprar | compulsivo
+apuesto mucho en betplay | charla
+perdí todo en apuestas | charla
+me llegó la prima | extra
+cuánto me toca de prima | primacalculo
+cuándo pagan la prima | primacalculo
+cuánto me dan de liquidación | liquidacion
+renuncié, cuánto me deben | liquidacion
+me despidieron | apretado
+me quedé sin trabajo | apretado
+llevo 6 meses sin trabajo | apretado
+subsidio de desempleo | cesante
+me llegaron las cesantías | extra
+puedo sacar las cesantías | cesantiasuso
+cuánto me queda si gano 4 millones | sueldo
+cuánto me descuentan de salud y pensión | descuentos
+me ofrecen prestación de servicios por 3 millones | laboralops
+es mejor contrato laboral o prestación de servicios | laboralops
+cuánto pago de seguridad social como independiente | sueldo
+cuánto es el salario mínimo 2027 | minimo2027
+cuánto es el auxilio de transporte | minimo2027
+tengo que declarar renta? | renta
+declaré tarde, cuánto es la multa | extemporanea
+no declaré renta y tenía que hacerlo | extemporanea
+cómo pago menos impuestos | pagarmenos
+qué es la uvt | uvt
+retención en la fuente | retencion
+me conviene colpensiones o porvenir | pension
+me quiero pasar de fondo | pension
+cuántas semanas necesito para pensionarme | pension
+tengo 50 años y no he cotizado | pensiontarde
+voy a tener un hijo | bebeplata
+me voy a casar | charla
+nos vamos a vivir juntos | pareja
+mi esposo no me dice cuánto gana | pareja
+mi esposa gasta mucho | pareja
+mi pareja no aporta | pareja
+nos separamos, cómo repartimos | separacion
+cuota alimentaria | alimentos
+mi ex no paga la cuota de alimentos | alimentos
+mi hermano me pidió plata prestada | prestarfamilia
+me deben plata y no me pagan | medeben
+quiero ser codeudor de mi primo | codeudor
+me pidieron que sacara un crédito a mi nombre para otra persona | oferta
+quiero montar un negocio | negocio
+tengo un negocio y no sé cuánto gano | negocio
+cómo pongo precio a lo que vendo | precioventa
+mezclo la plata del negocio con la mía | negocio
+necesito un excel para mis gastos | excel
+gasté 25 mil en almuerzo | charla
+almuerzo 15 mil, bus 6 mil | charla
+gasté 80 en el d1 y 20 de gasolina | charla
+me pagaron 1.200.000 | charla
+cuánto llevo gastado | charla
+cuánto me queda este mes | charla
+en qué he gastado más | charla
+borra el último gasto | charla
+quiero un tope de 400 mil para salidas | charla
+mándame el resumen | charla
+descargar mis gastos | excel
+cuánto gasté en mercado | charla
+cobran 4x1000? | 4x1000
+qué es la tasa de usura | usura
+qué es ea | eamv
+tasa del 1.8 mensual cuánto es anual | conviertetasa
+nequi es seguro | nequi
+qué pasa si el banco quiebra | fogafin
+natillera es buena idea? | natillera
+me invitaron a una cadena | oferta
+telar de los sueños | oferta
+qué es insolvencia | insolvencia
+quiero declararme en quiebra | apretado
+ley de insolvencia persona natural | insolvencia
+icetex no me alcanza | apretado
+la libranza me descuenta mucho | libranza
+me deben cesantías | jefenopaga
+mi jefe no me paga | jefenopaga
+no me pagaron las horas extra | jefenopaga
+qué opinas de petro | charla
+recomiéndame un banco | mejorbanco
+cuál es el mejor banco | mejorbanco
+qué tarjeta de crédito saco | mejorbanco
+me sobran 300 mil al mes qué hago | extra
+tengo 50 millones de una herencia | extra
+me gané la lotería | extra
+vendí mi casa y tengo 180 millones | extra
+quiero vivir de mis rentas | retiro
+cómo me hago rico | rico
+quiero ser millonario | rico
+quiero retirarme a los 50 | retiro
+me siento un fracaso con la plata | charla
+me da pena hablar de plata | charla
+no duermo por las deudas | deudas
+me quiero matar por las deudas | charla
+hola warren | charla
+gracias | charla
+no entiendo | charla
+eso está mal | charla
+eres un robot | charla
+debo 800 mil a addi, 2 millones a la tarjeta y 6 al banco | deudas
+tengo la tarjeta en 3 millones y pago 150 | deudas
+quiero salir de deudas y ahorrar | deudas
+quiero ahorrar y también invertir | meta
+estoy pagando 3 créditos | deudas
+cuánto me falta para terminar de pagar | deudas
+cómo pago más rápido mi crédito | pagarrapido
+me conviene pagar la tarjeta completa? | tarjetacompleta
+si pago el doble de la cuota qué pasa | pagarrapido
+compré con la tarjeta a 12 cuotas un celular de 2 millones | credito
+cuánto termino pagando por un celular de 2 millones a 24 cuotas | credito
+el carro cuesta 60 millones, me financian 40 a 60 meses al 1.5 | credito
+cuánto queda la cuota de 15 millones a 48 meses al 1.9% mensual | credito
+me ofrecen 8 millones con cuotas de 320 a 36 meses | credito
+qué crédito es mejor, 10 millones a 24 meses al 1.8 o a 36 al 1.6 | credito
+tengo 3 millones y quiero empezar a invertir | invertir
+tengo 10 millones y los necesito en 3 meses | invertir
+tengo 100 millones para 10 años | invertir
+cómo invierto en etf | acciones
+qué es un fondo de inversión | fic
+qué es la renta fija | rentafija
+qué es la renta variable | rentafija
+qué son los tes | tes
+invertir en finca raíz es bueno? | fincaraiz
+compro un apartamento para arrendar? | fincaraiz
+invertir en vacas | invertir
+me ofrecen comprar un lote en verbena | lotes
+quiero comprar oro | oro
+quiero aprender de finanzas | aprender
+qué libro me recomiendas | aprender
+qué hago con mi primer sueldo | mes
+conseguí trabajo, cómo organizo mi sueldo | mes
+me subieron el sueldo | mes
+me van a pagar las vacaciones | extra
+me dieron una indemnización de 25 millones | extra
+quiero ahorrar 10 millones en un año | meta
+quiero comprar un computador de 3 millones en junio | meta
+cuánto ahorro para tener 20 millones en 2 años | meta
+quiero irme a canadá | meta
+quiero la cuota inicial de una casa de 180 millones | meta
+cuánto necesito para un fondo de emergencia | fondo
+gasto 2 millones al mes, de cuánto debe ser mi colchón | fondo
+tuve un gasto inesperado | apretado
+se me dañó la moto y no tengo plata | apretado
+se enfermó mi mamá y tengo que pagar 5 millones | apretado
+me toca pagar matrícula en enero | meta
+no tengo para los útiles | apretado
+me quedé corto este mes | apretado
+me faltan 300 para el arriendo | apretado
+hoy gasté mucho | charla
+gasté 50 | charla
+taxi 12 mil | charla
+12000 taxi | charla
+almuerzo 18.000 y café 5.000 | charla
+ayer gasté 45 mil en mercado | charla
+el sábado gasté 120 en rumba | charla
+pagué el arriendo 900 | charla
+pagué la luz 85 mil | charla
+me consignaron 2.500.000 de sueldo | charla
+recibí 300 mil de mi hermano | charla
+cuánto he gastado esta semana | charla
+cuánto he gastado en taxis | charla
+en qué se me va más la plata | charla
+ponme un tope de 200 en domicilios | charla
+quita el tope | charla
+cuáles son mis topes | charla
+pásame la lista | charla
+borrar todo | charla
+mi sueldo neto | sueldo
+gano 5 millones cuánto me llega | sueldo
+cuánto me quitan si gano 10 millones | sueldo
+soy independiente y facturo 6 millones cuánto pago de planilla | sueldo
+gano en dólares | dolares
+trabajo para una empresa de estados unidos | dolares
+declaro renta si gano 6 millones | renta
+vendí un carro y debo declarar? | renta
+me llegó una carta de la dian | cartadian
+tengo que facturar electrónicamente? | impuestoscortos
+cuánto es el iva | impuestoscortos
+qué es el rut | impuestoscortos
+necesito abrir una empresa? | impuestoscortos
+qué hago con las cesantías | extra
+retiro las cesantías para pagar deudas | cesantiasuso
+fondo nacional del ahorro vale la pena | fna
+porvenir o protección | pension
+me deben 2 meses de sueldo | jefenopaga
+puedo renunciar y sacar las cesantías | cesantiasuso
+mis papás no tienen pensión | pensiontarde
+quiero enseñar a mi hijo a ahorrar | hijos
+mi hijo quiere una tarjeta | hijos
+mi hija entra a la universidad en dos años | meta
+quiero dejarle algo a mis hijos | herenciahijos
+qué pasa con mis deudas si me muero | deudamuerte
+heredo las deudas de mi papá? | deudamuerte
+mi esposo murió y tenía deudas | charla
+me llamaron del banco a pedirme un código | seguridad
+me llegó un sms que mi cuenta está bloqueada | seguridad
+puedo dar mi número de cuenta? | numerocuenta
+es seguro comprar por internet | comprarinternet
+cómo sé si una página es segura | comprarinternet
+qué es bre-b | breb
+qué es una fiducia | fiduciapagare
+qué es un pagaré | fiduciapagare
+firmé un pagaré en blanco | fiduciapagare
+qué es la tasa de interés | basicos
+qué es capital | basicos
+qué es amortización | basicos
+qué significa mv | eamv
+qué es score | puntaje
+cómo subo mi puntaje | puntaje
+cómo consigo mi primer crédito | sinhistorial
+no tengo historial crediticio | sinhistorial
+no aparezco en datacrédito | sinhistorial
+me negaron el crédito | negaroncredito
+por qué me niegan los créditos | negaroncredito
+¿me alcanza para una moto de 9 millones? | alcanza
+me alcanza para un viaje de 4 millones | alcanza
+¿puedo comprar un carro de 40 millones ganando 3? | alcanza
+¿podría comprarme un celular de 2,5 millones? | alcanza
+no me alcanza para el mercado | apretado
+me llegó la prima y no sé qué hacer con ella | extra
+no sé qué hacer con mis cesantías | extra
+no sé qué hacer, estoy desesperado con las deudas | deudas
+¿cómo reparto los gastos con mi pareja? | pareja
+me ofrecen 10 % mensual, ¿será verdad? | oferta
+¿cuánto me queda de un sueldo de 2,8 millones? | sueldo
+no sé qué hacer con mis ahorros | invertir
+¿y si dejo de pagar la tarjeta? | dejopagar
+qué pasa si no pago el crédito | dejopagar
+puedo dejar de pagar el banco? | dejopagar
+me pueden meter a la cárcel por deudas? | carcel
+el cobrador dice que voy preso si no pago | carcel
+puedo negociar la deuda con el banco | reestructurar
+me ofrecen comprar mi cartera | cartera
+que es mejor nequi o davivienda | mejorbanco
+nubank paga cuanto por la plata | cuantorinde
+cuánto me da lulo bank | cuantorinde
+donde rinde mas la plata | invertir
+qué es una acción | acciones
+tengo 50 millones que hago | extra
+peleamos por plata con mi pareja | pareja
+quiero enseñarle a ahorrar a mi hijo | hijos
+gané 60 millones el año pasado declaro? | renta
+me cobraron doble en la tarjeta | cobrodoble
+no reconozco una compra | vaciaron
+un grupo de telegram me promete el 20% mensual | oferta
+prestamos por app son confiables | appprestamo
+quiero viajar en julio | meta
+mi meta es una moto de 9 millones | meta
+para la universidad de mi hija cuanto ahorro | meta
+no puedo dormir por las deudas | deudas
+aposté la quincena y la perdí | apostoyperdio
+la plata se me va en rappi | domicilios
+cómo hago para no gastar tanto | noahorro
+voy a ser papá cuánto necesito | bebeplata
+cómo hago para que me alcance el sueldo | mes
+soy pensionada, cuánto me descuentan de la mesada | sueldo
+gano el minimo y tengo 2 hijos como hago | mes
+no me alcanza ni para el bus | apretado
+debo 12 millones por todo lado | deudas
+me quiero salir de datacredito | reporte
+como subo mi puntaje | puntaje
+me embargaron la cuenta | embargo
+quiero invertir en dolares | invertir
+compro dolares ahora? | dolar
+bitcoin es buena inversion? | cripto
+que es un etf | acciones
+como empiezo a invertir con 200 mil | invertir
+me conviene arriendo o comprar | arriendocompro
+subsidio de vivienda como aplico | subsidiovivienda
+cuanto debo ahorrar al mes | cuantoahorrar
+mi esposo gasta mucho | pareja
+cuanto me descuentan si gano 3 millones | sueldo
+cuando pagan la prima | primacalculo
+me deben las cesantias | jefenopaga
+me despidieron cuanto me toca | liquidacion
+me llegó un correo de la dian | cartadian
+me estafaron por nequi | oferta
+me llamaron del banco pidiendo un código | seguridad
+me están amenazando por una deuda gota a gota | charla
+quiero un presupuesto | mes
+gasté 12 mil en un tinto y una empanada | charla
+hoy gasté 80 en gasolina y 35 en almuerzo | charla
+cuanto llevo este mes | charla
+borra el ultimo gasto | charla
+quiero ponerme un tope de 300 mil en salidas | charla
+cuanto me cuesta un credito de 10 millones a 3 años | credito
+me conviene pagar la tarjeta a una cuota | cuotas
+que es la tasa de usura | usura
+qué es el 4x1000 | 4x1000
+buenas tardes necesito un consejo | charla
+quiero ordenar mis cuentas | mes
+nunca me alcanza el mes | apretado
+gano 1.600.000 y pago 700 de arriendo | mes
+vivo al día | mes
+tengo tres tarjetas de crédito al tope | deudas
+cual tarjeta pago primero | deudas
+pago y pago y la deuda no baja | deudas
+debo el arriendo de dos meses | apretado
+me van a cortar la luz | apretado
+no tengo para el mercado | apretado
+me quedé sin empleo y tengo deudas | apretado
+le debo plata a mi hermano | deudas
+presté una plata y no me pagan | medeben
+me piden que sea fiador | codeudor
+quiero refinanciar | reestructurar
+el banco me ofrece rediferir | reestructurar
+me cobran seguro en la tarjeta que no pedí | seguronopedido
+qué tan malo es sacar un avance | avance
+compro a cuotas o de contado | cuotas
+quiero comprar un celular a 24 cuotas de 120 mil | credito
+vale la pena sacar tarjeta | primeratarjeta
+cuanto es lo máximo que me pueden cobrar de interés | usura
+quiero ahorrar pero siempre me gasto todo | noahorro
+donde guardo mis ahorros | dondeguardo
+cuanto debo tener de emergencia | fondo
+tengo 3 millones ahorrados y debo 5 | deudas
+que hago con la prima | extra
+me llegó una herencia | extra
+me gané 2 millones en un chance | extra
+quiero comprar casa pero no tengo para la inicial | vivienda
+cuanto me presta el banco si gano 4 millones | capacidad
+cuanto pago al mes por una casa de 200 millones | vivienda
+arriendo o compro | arriendocompro
+cdt o fondo | invertir
+que es un cdt | cdtcomo
+cuánto gano con 10 millones en un cdt | cdtcuanto
+quiero que mi plata crezca | invertir
+es seguro meter plata en la bolsa | acciones
+me ofrecen un negocio de criptomonedas | oferta
+invertí y no me dejan sacar la plata | oferta
+un amigo me dice que invierta en su negocio | negociofamilia
+cuanto debo cobrar por mi trabajo | precioventa
+mi negocio vende pero no veo la plata | negocio
+me voy a casar cuanto cuesta | meta
+mi novia y yo queremos ahorrar juntos | pareja
+ella gana más que yo como repartimos | pareja
+mi hijo entra a la universidad | meta
+cuanto me llega si gano 5 millones | sueldo
+que me descuentan de nómina | descuentos
+trabajo independiente cuanto pago de salud | sueldo
+estoy cotizando poco para la pensión | pension
+me quiero pensionar a los 55 | pension
+pague 45 mil de gas y 20 en el almuerzo | charla
+me tomé un café de 6 mil | charla
+anota 150 mil de mercado | charla
+en qué gasto más | charla
+cuánto me falta para mi meta | meta
+gracias warren | charla
+ayudaaa estoy ilíquido | apretado
+la plata no me rinde ni pa los buses | noahorro
+kiero salir de deudas ya | deudas
+debo como 8 palos entre todo | deudas
+me reportaron por 100 mil pesos | reporte
+el banco no me baja la cuota | reestructurar
+que hago si no puedo pagar este mes | apretado
+me ofrecen un prestamo sin intereses | sinintereses
+saco un crédito para pagar otro? | cartera
+vale la pena pagar la hipoteca antes | abonovivienda
+quiero comprar moto a crédito | credito
+cuanto me queda pagando si debo 2 millones al 2% mensual en 12 cuotas | credito
+se me vencen las cesantías? | cesantiasvencen
+mi empresa no me pagó la prima | jefenopaga
+estoy en prueba y no me pagan seguridad social | noafiliado
+quiero empezar a ahorrar desde cero | fondo
+ahorro en la alcancía o en el banco | dondeguardo
+tengo la plata en nequi está bien? | nequi
+en que banco abro cuenta | mejorbanco
+quiero hacer un cdt | invertir
+las acciones de ecopetrol son buenas | invertir
+que opinas del dolar | dolar
+quiero un ingreso extra | ingresoextra
+como hago plata desde la casa | ingresoextra
+gano en dolares como manejo eso | dolares
+tengo que pagar 4 por mil | 4x1000
+me sale renta a pagar que hago | rentaalta
+me hicieron retención puedo recuperarla | retencion
+cuanto es el minimo del 2027 | minimo2027
+cuanto vale la hora extra | horaextra
+me deben horas extras | jefenopaga
+mi mamá me pide plata todos los meses | ayudafamilia
+tengo un hijo en camino | bebeplata
+quiero irme a vivir solo cuanto necesito | vivirsolo
+gasté 230 en el súper | charla
+se me fueron 50 en trago | charla
+llevo gastado como 300 esta semana | charla
+ponme límite en ropa | charla
+me siento mal por gastar tanto | compulsivo
+estoy aburrido de no tener plata | mes
+buenas tardes quiero ordenar mis finanzas | mes
+soy un desastre con la plata | charla
+gano bien pero no sé qué se hace mi plata | mes
+tengo dos trabajos y aun así no me alcanza | apretado
+debo a 3 bancos | deudas
+tengo la tarjeta al tope | deudas
+me llamaron de cobranza | cobradores
+pago solo el mínimo hace un año | minimo
+qué deuda pago primero | deudas
+debo 5 millones a un amigo | deudas
+quiero ahorrar 500 al mes | meta
+cuánto me demoro en ahorrar 10 millones | meta
+quiero viajar a cartagena en semana santa | meta
+tengo 3 millones guardados qué hago | invertir
+heredé 80 millones | extra
+vendí el carro y tengo 25 millones | extra
+mi primo me dice que invierta en forex | oferta
+me metieron en una pirámide | oferta
+me escribieron del banco pidiendo la clave | seguridad
+quiero sacar tarjeta de crédito | primeratarjeta
+cuál tarjeta no cobra cuota de manejo | mejorbanco
+me subieron el arriendo | alzaarriendo
+el arriendo cuánto puede subir | alzaarriendo
+mi pareja gana más que yo cómo dividimos | pareja
+nos peleamos por plata con mi esposa | pareja
+quiero pensionarme a los 50 | retiro
+cuántas semanas me faltan | pension
+me conviene pasarme a colpensiones | pension
+cuánto pago de seguridad social si gano 4 millones como independiente | sueldo
+me van a liquidar cuánto me toca | liquidacion
+renuncié me dan cesantías? | liquidacion
+almuerzo 18 mil bus 3 mil | charla
+hoy me llegó la quincena 1.200.000 | charla
+cuánto llevo en domicilios | charla
+borra lo último | charla
+cuanto pago de renta si gano 8 millones | sueldo
+tengo que declarar si vendí la moto | renta
+gracias parcero | charla
+vi uno que presta sin papeles por whatsapp | prestafacil
+en un grupo de facebook dan créditos sin codeudor | prestafacil
+cuánto me darían si me despiden | liquidacion
+llevo 3 años y me sacaron, cuánto me deben | liquidacion
+calcular mi liquidación | liquidacion
+será que me liquidaron bien | liquidacion
+qué incluye la liquidación | liquidacion
+me pagaron 7 millones de liquidación | extra
+urge plata para hoy | plataurgente
+puedo vender el celular para pagar | vendercosas
+qué opinas de trii | plataformas
+es confiable tyba? | plataformas
+me da miedo perder mis ahorros | perdertodo
+me ofrecen un descuento si pago toda la deuda | quita
+y si me incapacitan? | incapacidadpago
+cuánto gasto en regalos de navidad | regalos
