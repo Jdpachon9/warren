@@ -104,7 +104,7 @@ Warren educa y hace cuentas. Explica qué tipo de inversión sirve para cada pla
 | `servidor/` | WhatsApp, Instagram y Messenger |
 | `probar/` | El chat, con los casos frecuentes y las notas que toma el asesor |
 | `index.html`, `estilo.css`, `pagina.js` | La página: el estado del mes, el plan de deudas, las compras a cuotas y las ofertas de inversión |
-| `grabado.js` | El grabado de fondo, dibujado con código como los de seguridad de los títulos valores |
+| `grabado.js` | El fondo de la portada: cada línea es lo que gana un mismo ahorro en treinta años a una tasa distinta |
 | `pruebas/` | Las pruebas |
 
 La tipografía Archivo se usa bajo la licencia SIL Open Font; el texto está en `fuentes/`.
