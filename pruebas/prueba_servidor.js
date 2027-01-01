@@ -1,5 +1,5 @@
 /* node pruebas/prueba_servidor.js — el servidor completo, con Meta, Gemini y Firestore de mentira. No sale nada a internet */
-const http = require('http'), crypto = require('crypto'), fs = require('fs'), path = require('path'), os = require('os'), {crear} = require('../servidor/servidor.js');
+const http = require('http'), crypto = require('crypto'), fs = require('fs'), path = require('path'), os = require('os'), {crear} = require('../servidor/servidor.js'), {publica} = require('../servidor/meta.js');
 const HAY = ['violeta', 'warren'].filter(q => fs.existsSync(path.join(__dirname, '..', q, q + '.js'))); console.log = (f => (...a) => /^\{"que"/.test(a[0]) ? 0 : f(...a))(console.log); console.error = () => 0;
 let bien = 0, mal = 0; const vale = (c, n, d) => { if (c) bien++; else { mal++; console.log(`✗ ${n}${d !== undefined ? '\n    ' + (typeof d === 'string' ? d : JSON.stringify(d)).slice(0, 600) : ''}`); } }, espera = ms => new Promise(ok => setTimeout(ok, ms));
 const SECRETO = 'clave-de-la-app', YO = '573001112233', EQUIPO = '573009998877';
@@ -12,7 +12,7 @@ async function escena(nombre, E, f) {
     if (/firestore/.test(url)) { const id = url.split('/').pop(), m = op.method; if (m === 'GET') return fire.c[id] ? J(fire.c[id]) : J({}, false, 404); if (m === 'PATCH') { fire.c[id] = b; return J(b); } if (m === 'DELETE') { delete fire.c[id]; return J({}); } const v = url.match(/documentId=(.+)$/)[1]; if (fire.v[v]) return J({}, false, 409); fire.v[v] = b; return J(b); }
     if (/generateContent/.test(url)) { ia.n++; const p = b.contents[0].parts, media = p.find(x => x.inlineData); ia.pidio.push(p.map(x => x.text || '').join(' ')); const t = media ? (/audio/.test(media.inlineData.mimeType) ? ia.oye : ia.mira) : typeof ia.voz === 'function' ? ia.voz(p[0].text, b) : ia.voz; return t == null ? J({}, false, 503) : J({candidates: [{content: {parts: [{text: t}]}}]}); }
     if (/\/messages$/.test(url)) { if (b.status === 'read' || b.sender_action) { leidos.push(b); return J({success: true}); } if (falla) { const c = falla(b); if (c) return J({error: {code: c}}, false, 400); } const id = 'wamid.' + (++n); enviados.push({...b, _id: id, _url: url}); return J({messages: [{id}]}); }
-    if (/\/media-\d+$/.test(url)) { const n = +url.slice(-1); return J({url: 'https://lookaside/x', mime_type: n === 5 ? 'application/pdf' : n === 4 ? 'image/jpeg' : 'audio/ogg; codecs=opus'}); } return J({});
+    if (/\/media-\d+$/.test(url)) { const n = +url.slice(-1); return J({url: 'https://lookaside.fbsbx.com/x', mime_type: n === 5 ? 'application/pdf' : n === 4 ? 'image/jpeg' : 'audio/ogg; codecs=opus'}); } return J({});
   };
   const s = crear(env, {fetch: pide}); await new Promise(ok => s.listen(0, '127.0.0.1', ok)); const puerto = s.address().port; let k = 0;
   const post = (o, firma) => new Promise(ok => { const c = Buffer.from(JSON.stringify(o)), q = http.request({port: puerto, path: '/webhook', method: 'POST', headers: {'x-hub-signature-256': firma || 'sha256=' + crypto.createHmac('sha256', SECRETO).update(c).digest('hex')}}, r => { r.resume(); r.on('end', () => ok(r.statusCode)); }); q.end(c); });
@@ -64,6 +64,11 @@ async function escena(nombre, E, f) {
   if (HAY.length === 2) await escena('los dos en una línea', {}, async x => {
     vale(/Violeta.*Warren/.test(await x.dice('hola')), 'recepción: presenta a los dos'); vale(/Soy Warren/.test(await x.dice('Warren')), 'recepción: pasa con quien pidió'); const r = await x.dice('me chocaron el carro', '573000000001'); vale(/Violeta/.test(r) && /herid/.test(r), 'recepción: por el tema llega directo', r); vale(/Soy Warren/.test(await x.dice('gasté 20 mil en almuerzo', '573000000002')), 'recepción: un gasto va con Warren');
     const s = await x.dice('¿y me ayudas con mis deudas?', '573000000001'); vale(/Warren/.test(s), 'recepción: uno remite al otro', s); vale(/Soy Warren/.test(await x.dice('Hablar con Warren', '573000000001')), 'recepción: y el otro lo recibe');
+  });
+  await escena('pedidos con trampa', {}, async x => {
+    for (const p of ['//', '//[', '/%', '/../../servidor/meta.js']) vale([400, 404].includes((await x.get(p))[0]), `no se cae con la dirección ${p}`); vale((await x.get('/'))[0] === 200, 'sigue en pie');
+    const c = await new Promise(ok => http.get({port: x.s.address().port, path: '/'}, r => { r.resume(); ok(r.headers); })); vale(c['x-content-type-options'] === 'nosniff' && c['x-frame-options'] === 'DENY' && /frame-ancestors 'none'/.test(c['content-security-policy']), 'manda las cabeceras de seguridad', c);
+    vale(['https://lookaside.fbsbx.com/x', 'https://scontent.xx.fbcdn.net/a.jpg'].every(publica) && !['http://lookaside.fbsbx.com/x', 'https://metadata.google.internal/', 'https://127.0.0.1/', 'https://[::1]/', 'https://localhost/', 'file:///etc/passwd', ''].some(publica), 'baja archivos solo de direcciones públicas');
   });
   console.log(`${mal ? '✗' : '✓'} Servidor: ${bien} bien, ${mal} mal`); process.exit(mal ? 1 : 0);
 })();

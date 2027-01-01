@@ -16,13 +16,16 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const Meta = require('./meta.js'), Gemini = require('./gemini.js'), Memoria = require('./memoria.js'), Atiende = require('./atiende.js');
 const RAIZ = path.join(__dirname, '..');
 
+/* Van en todas las respuestas: nadie puede mostrar el servidor dentro de otra página ni hacer que el navegador lea el texto como si fuera otra cosa */
+const CABECERAS = {'Content-Type': 'text/plain; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Strict-Transport-Security': 'max-age=31536000', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'"};
+
 function crear(E, op) {
   op = op || {}; const pide = op.fetch || fetch, nombres = (E.ASISTENTES ? E.ASISTENTES.split(',').map(x => x.trim().toLowerCase()) : ['violeta', 'warren']).filter(n => /^[a-z]+$/.test(n) && fs.existsSync(path.join(RAIZ, n, n + '.js')));
   if (!nombres.length) throw new Error('no encontré ningún asistente'); const asistentes = nombres.map(n => require(path.join(RAIZ, n, n + '.js')));
   const meta = Meta.crear(E, pide), ia = Gemini.crear(E, pide), memoria = Memoria.crear(E, pide, op.reloj), A = Atiende.crear({asistentes, meta, ia, memoria, E, reloj: op.reloj});
-  const fin = (r, n, t) => { r.writeHead(n, {'Content-Type': 'text/plain; charset=utf-8'}); r.end(t || ''); };
+  const fin = (r, n, t) => { r.writeHead(n, CABECERAS); r.end(t || ''); };
   const s = http.createServer((q, r) => {
-    const u = new URL(q.url, 'http://x');
+    let u; try { u = new URL(q.url, 'http://x'); } catch (_) { return fin(r, 400); } // una dirección mal escrita, como «//», apagaba el servidor
     if (u.pathname !== '/webhook') return fin(r, u.pathname === '/' ? 200 : 404, u.pathname === '/' ? `${asistentes.map(a => a.nombre).join(' y ')}: aquí.` : '');
     if (q.method === 'GET') return u.searchParams.get('hub.mode') === 'subscribe' && Meta.igual(u.searchParams.get('hub.verify_token'), E.META_VERIFY_TOKEN) ? fin(r, 200, u.searchParams.get('hub.challenge')) : fin(r, 403);
     if (q.method !== 'POST') return fin(r, 405); const partes = []; let n = 0;
@@ -34,6 +37,7 @@ function crear(E, op) {
       const reloj = setTimeout(() => fin(r, 200, 'ok'), 14000); try { await A.recibe(p, Meta.mensajes); } catch (e) { console.error(JSON.stringify({que: 'error', error: String(e.message).slice(0, 120)})); } clearTimeout(reloj); if (!r.writableEnded) fin(r, 200, 'ok');
     });
   });
+  s.headersTimeout = 20000; s.requestTimeout = 30000; // quien abre una conexión y no termina de escribir no la deja ocupada
   s.asistentes = asistentes; s.meta = meta; s.memoria = memoria; s.ia = ia; return s;
 }
 module.exports = {crear};

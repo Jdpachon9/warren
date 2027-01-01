@@ -16,6 +16,6 @@
   forma.onsubmit = e => { e.preventDefault(); const t = campo.value.trim(); campo.value = ''; cerrar(); chat.decir(t); };
   $$('.nueva').forEach(b => { b.onclick = () => { cerrar(); chat.empezar(); campo.focus(); }; });
   /* La consulta llega de la portada, o de un enlace que abre un caso: probar/#choque */
-  const enlace = P.enlaces[location.hash.slice(1)]; if (enlace) history.replaceState(null, '', location.pathname);
+  const k = location.hash.slice(1), enlace = {}.hasOwnProperty.call(P.enlaces, k) ? P.enlaces[k] : null; if (enlace) history.replaceState(null, '', location.pathname);
   window.Prueba = chat; chat.empezar(recoge() || enlace);
 })();

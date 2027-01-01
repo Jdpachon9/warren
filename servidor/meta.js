@@ -51,6 +51,10 @@ function cuerpos(canal, para, textos, botones) {
   return s;
 }
 
+/* Los archivos se bajan solo de direcciones públicas y con HTTPS: un aviso no puede hacer que el servidor consulte la red interna */
+const publica = d => { try { const u = new URL(d); return u.protocol === 'https:' && /\.[a-z]{2,}$/.test(u.hostname) && !/\.(internal|local|localhost)$/.test(u.hostname); } catch (_) { return false; } };
+const PESO = 15e6; // lo máximo que se baja, en bytes
+
 /* E: las variables de entorno. pide: fetch, que en las pruebas se cambia por uno falso */
 function crear(E, pide) {
   const api = E.META_API || 'https://graph.facebook.com/v25.0', rutas = {};
@@ -67,9 +71,11 @@ function crear(E, pide) {
   async function baja(m) { // el audio o la foto, en base64. Solo se tiene en memoria mientras se lee
     let {url, tipo} = m.archivo; const token = (rutas[m.canal] || [])[1], h = {Authorization: `Bearer ${token}`};
     if (!url) { const r = await pide(`${api}/${m.archivo.id}`, {headers: h, signal: AbortSignal.timeout(10000)}), j = await r.json(); url = j.url; tipo = j.mime_type || tipo; }
+    if (!publica(url)) throw new Error('la dirección del archivo no es pública');
     const r = await pide(url, {headers: m.canal === 'whatsapp' ? h : {}, signal: AbortSignal.timeout(20000)}); if (!r.ok) throw new Error(`no se pudo bajar el archivo (${r.status})`);
-    const b = Buffer.from(await r.arrayBuffer()); if (b.length > 15e6) throw new Error('el archivo es muy pesado'); return {datos: b.toString('base64'), tipo: String(tipo || r.headers.get('content-type') || '').split(';')[0]};
+    if (+r.headers.get('content-length') > PESO) { if (r.body) r.body.cancel().catch(() => {}); throw new Error('el archivo es muy pesado'); } // se mira antes de bajarlo: un PDF puede pesar 100 MB
+    const b = Buffer.from(await r.arrayBuffer()); if (b.length > PESO) throw new Error('el archivo es muy pesado'); return {datos: b.toString('base64'), tipo: String(tipo || r.headers.get('content-type') || '').split(';')[0]};
   }
   return {rutas, envia, lee, baja, cuerpos};
 }
-module.exports = {mensajes, cuerpos, parte, firmado, igual, crear};
+module.exports = {mensajes, cuerpos, parte, firmado, igual, publica, crear};

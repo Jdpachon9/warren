@@ -40,6 +40,7 @@
   const casilla = (v, rotulo, signo) => { const i = crea('input', {inputmode: 'numeric', autocomplete: 'off', 'aria-label': rotulo, value: signo ? v : limpio(v)}); i.oninput = () => { if (signo) i.value = i.value.replace(/[^\d,]/g, '').slice(0, 5); else enPesos(i); calcula(); }; return signo ? crea('span', {class: 'con-signo'}, i, crea('i', {}, '%')) : i; };
   DEUDAS.forEach(([n, s, t, c]) => cuerpo.append(crea('tr', {}, crea('td', {}, n), crea('td', {}, casilla(s, `Saldo: ${n}`)), crea('td', {}, casilla(t, `Tasa anual: ${n}`, true)), crea('td', {}, casilla(c, `Cuota: ${n}`)))));
   const lee = () => $$('tr', cuerpo).map(tr => { const [s, t, c] = $$('input', tr); return {saldo: num(s), mv: Q.mvDe((+t.value.replace(',', '.') || 0) / 100), cuota: num(c)}; }).filter(d => d.saldo);
+  $('.saldos').onsubmit = e => e.preventDefault(); // las cuentas se hacen aquí mismo, al escribir
   function serie(deudas, mas, ordenado) { // el saldo total al final de cada mes
     const l = deudas.map(d => ({s: d.saldo, mv: d.mv, c: d.cuota})), S = [l.reduce((a, d) => a + d.s, 0)], tot = l.reduce((a, d) => a + d.c, 0) + mas;
     for (let m = 0; m < 240 && l.some(d => d.s > .5); m++) { let bolsa = tot; for (const d of l) d.s *= 1 + d.mv; for (const d of l) { const p = Math.min(d.s, d.c, ordenado ? bolsa : Infinity); d.s -= p; bolsa -= p; } if (ordenado) for (const d of [...l].sort((a, b) => b.mv - a.mv || a.s - b.s)) { const p = Math.min(d.s, bolsa); d.s -= p; bolsa -= p; } S.push(l.reduce((a, d) => a + d.s, 0)); }

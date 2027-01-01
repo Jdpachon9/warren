@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <title>Warren, asesor virtual de finanzas personales</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Política de seguridad. El navegador solo acepta programas de este sitio, escritos en archivos .js y nunca dentro del HTML, y
+     solo carga o envía datos a las direcciones de la lista. Para usar un recurso de otra dirección, primero se agrega aquí. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Warren organiza sus ingresos y gastos, ordena sus deudas y le explica las opciones para ahorrar e invertir, con cifras oficiales de Colombia.">
 <meta name="theme-color" content="#0f2138">
 <link rel="canonical" href="https://jdpachon9.github.io/warren/">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_CO"><meta property="og:title" content="Warren, asesor virtual de finanzas personales"><meta property="og:description" content="Cuentas claras con su dinero."><meta property="og:url" content="https://jdpachon9.github.io/warren/">
-<meta property="og:image" content="https://jdpachon9.github.io/warren/imagenes/compartir.jpg?v=18d4fdea"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="imagenes/icono.svg?v=18d4fdea" type="image/svg+xml">
+<meta property="og:image" content="https://jdpachon9.github.io/warren/imagenes/compartir.jpg?v=20270101"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagenes/icono.svg?v=20270101" type="image/svg+xml">
 <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=18d4fdea">
+<link rel="stylesheet" href="estilo.css?v=20270101">
 </head>
 <body>
 <a class="salta" href="#contenido">Ir al contenido</a>
@@ -46,7 +50,7 @@
   <div class="ancho">
     <div class="abre"><h2>La deuda más cara se paga primero</h2><p>Cada deuda conserva su cuota. Todo lo adicional va a la que cobra la tasa más alta y, cuando esa termina, su cuota pasa a la siguiente.</p></div>
     <div class="plan">
-      <form class="saldos" onsubmit="return false">
+      <form class="saldos">
         <table><thead><tr><th scope="col">Deuda</th><th scope="col">Saldo</th><th scope="col">Tasa anual</th><th scope="col">Cuota</th></tr></thead><tbody></tbody></table>
         <label class="rango" for="adicional"><span>Adicional al mes</span><output id="cuanto" for="adicional"></output></label>
         <input type="range" id="adicional" min="0" max="500000" step="10000" value="150000">
@@ -115,7 +119,7 @@
   <div class="ancho"><h2>Empiece por saber cuánto le queda este mes</h2><p><a class="boton boton--claro" data-chat href="probar/">Consultar a Warren</a><a class="boton boton--linea" data-whatsapp="Hola, Warren. Quisiera organizar mis finanzas." hidden href="#">Escribir por WhatsApp</a></p><p class="nota" data-otros hidden></p><p class="nota" data-sincanal>Próximamente también por WhatsApp, Instagram y Messenger.</p></div>
 </div>
 <footer class="pie"><div class="ancho"><p>Warren orienta y hace cuentas. No es un banco ni un asesor de inversiones certificado, y no recibe dinero.</p><p><a href="privacidad.html">Política de datos</a><a href="https://jdpachon9.github.io/violeta/">Violeta, asesora de seguros</a><a href="https://jdpachon9.github.io/lili/">Lili, asesora de compras</a></p></div></footer>
-<script src="contacto.js?v=18d4fdea"></script><script src="motor/texto.js?v=18d4fdea"></script><script src="motor/fechas.js?v=18d4fdea"></script><script src="warren/cifras.js?v=18d4fdea"></script><script src="warren/cuentas.js?v=18d4fdea"></script>
-<script src="datos/mes.js?v=18d4fdea"></script><script src="base.js?v=18d4fdea"></script><script src="grabado.js?v=18d4fdea"></script><script src="chat.js?v=18d4fdea"></script><script src="pagina.js?v=18d4fdea"></script>
+<script src="marco.js?v=20270101"></script><script src="contacto.js?v=20270101"></script><script src="motor/texto.js?v=20270101"></script><script src="motor/fechas.js?v=20270101"></script><script src="warren/cifras.js?v=20270101"></script><script src="warren/cuentas.js?v=20270101"></script>
+<script src="datos/mes.js?v=20270101"></script><script src="base.js?v=20270101"></script><script src="grabado.js?v=20270101"></script><script src="chat.js?v=20270101"></script><script src="pagina.js?v=20270101"></script>
 </body>
 </html>
