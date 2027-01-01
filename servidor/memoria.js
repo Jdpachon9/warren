@@ -1,5 +1,6 @@
 /* Dónde quedan las conversaciones. Se guardan cifradas y con una huella en lugar del teléfono, y se borran solas.
-     MEMORIA=firestore         para Cloud Run: usa la cuenta de servicio y el plan gratuito de Firestore
+     MEMORIA=firestore         para Cloud Run: usa la cuenta de servicio y el plan gratuito de Firestore. La base se crea en modo de
+                               producción, que la deja cerrada a todo el mundo: solo entra este servidor con su cuenta
      MEMORIA=archivo:datos.json  para un servidor propio
      (vacía)                   en memoria: se pierde al reiniciar. Sirve para probar */
 'use strict';
